@@ -1,0 +1,36 @@
+---
+title: ""
+page-layout: full
+toc: false
+---
+
+:::: apex-hero
+# Apex: Inside the Embargo Breach
+
+::: apex-tagline
+Seven AI agents. One compliance guardrail. One hour too early.
+:::
+
+We focus on [VAST Challenge 2026 Mini-Challenge 1](https://vast-challenge.github.io/2026/MC1.html).
+
+[Launch the Shiny App →](https://junchenli.shinyapps.io/shiny-app/){.apex-cta}
+::::
+
+## What this site contains
+
+| Section | What you'll find |
+|----|----|
+| [Proposal](proposal.qmd) | The motivation, questions, and analytical approach |
+| [Methodology](methodology/data_preparation.qmd) | Data preparation, statistical methods, exploratory views |
+| [Findings](findings.qmd) | The reconstructed breach narrative and evidence |
+| [Shiny App](user_guide.qmd) | Seven interactive modules: overview, timeline, intent, channels, network, warnings, evidence |
+
+## The app
+
+The interactive companion lets you walk the breach yourself: replay the crisis-day timeline, compare channel usage before and during the crisis, trace the private-message network, and watch the leading indicators that flagged the anomaly two to three rounds before it broke.
+
+------------------------------------------------------------------------
+
+::: callout-note
+This is a student visual-analytics project for the VAST Challenge 2026. The TenantThread / CivicLoom scenario is the challenge's fictional dataset.
+:::

@@ -1,0 +1,12 @@
+name: shiny-app
+title: shiny-app
+username: junchenli
+account: junchenli
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17520653
+bundleId: 12195410
+url: https://junchenli.shinyapps.io/shiny-app/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

@@ -1,0 +1,49 @@
+---
+title: "Statistical Analysis"
+subtitle: "Simple anomaly checks against each agent's own baseline"
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+---
+
+## Why use each agent's own baseline
+
+The agents do not communicate at the same volume. Legal and PR are normally more active than the interns, so one global threshold would be misleading.
+
+The analysis therefore compares each agent with its own pre-crisis behaviour.
+
+## Z-score method
+
+For each agent and round, the app counts messages sent. It then computes the agent's pre-crisis mean and standard deviation. Crisis-day counts are converted into z-scores:
+
+$$
+z = \frac{\text{round count} - \text{agent baseline mean}}{\text{agent baseline standard deviation}}
+$$
+
+A high positive z-score means the agent is more active than usual for that agent.
+
+## What the z-score shows
+
+The z-score heatmap is used as a warning signal, not as a formal statistical test.
+
+| Result | Interpretation |
+|---|---|
+| Legal crosses `z > 2` | Legal becomes unusually active before the final breach. |
+| Social-Mgr crosses `z > 2` | The public-facing agent also moves above its normal activity level. |
+| PR-Intern crosses `z > 2` | Execution support increases during the crisis window. |
+| Judge and Platform-Trust go quiet in key rounds | Oversight activity does not rise when unofficial-public posting does. |
+
+The useful finding is that unusual activity appears before the final `17:00` disclosure.
+
+## Caveats
+
+- Pre-crisis rounds are daily, while crisis-day rounds are hourly. The z-score should be read as a directional warning signal.
+- Some agents have low baseline variation. The app guards against divide-by-zero cases.
+- The score flags volume, not intent. It needs to be read with the timeline, channel, and network views.
+
+## Related signals
+
+The source analyses also point to activity concentration, market pressure, and internal/external reasoning gaps. These are useful context, but the app keeps the main warning view simple: unofficial-public posting, Judge activity, and z-score anomalies.

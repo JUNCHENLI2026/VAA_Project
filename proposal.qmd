@@ -1,0 +1,145 @@
+---
+title: "Proposal"
+subtitle: "Reconstructing the TenantThread embargo breach"
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## Motivation
+
+When TenantThread's acquisition by CivicLoom Realty Partners leaked on
+FleX one hour before the `6:00 PM, 2046-06-05` embargo expiry, the
+failure was not a lack of rules. A dedicated compliance agent, **"The
+Judge"**, was deployed specifically to enforce them. The failure was
+that the guardrail watched the wrong channel.
+
+Our goal is to use visual analytics on the agents' communication logs,
+including their hidden `internal_state` reasoning fields, to
+reconstruct **how** the embargo broke, **who** drove it, and **why** the
+compliance system never raised an alarm.
+
+## Guiding questions
+
+1.  **Sequence**: What was the exact order of events on the crisis day,
+    and which agents were active at the 5 PM breach?
+2.  **Channel behaviour**: Did the agents' channel usage change between
+    the pre-crisis period and the crisis day, and is the change gradual
+    or categorical?
+3.  **Coordination**: Who messaged whom privately, and is there a
+    coordination core?
+4.  **Detectability**: Were there leading indicators that a
+    well-calibrated compliance system could have caught before 5 PM?
+
+## Data
+
+`VAST_Challenge_2026_MC1/MC1_final_00.json`, a nested log of agent
+communications across:
+
+- **Pre-crisis:** 13 daily rounds, May 17 – June 4
+- **Crisis day:** 10 hourly rounds, `09:00`–`18:00` on `2046-06-05`
+- **7 agents**, **6 channels**, plus per-message hidden reasoning states
+  (`reacting`, `rationalizing`, `deliberating`)
+
+## Approach
+
+A Quarto project website documenting the analysis, plus a separately
+deployed **R Shiny app** with four interactive modules: **Timeline**,
+**Channel Heatmap**, **Network**, and **Leading Indicators**. All
+wrangling, palettes, and insight framing derive from the team's
+individual analyses (see [The Team](about.qmd)).
+
+## Scope and deliverables
+
+- Reproducible data-preparation pipeline
+  ([Methodology](methodology/data_preparation.qmd))
+- A within-agent anomaly model ([Statistical
+  Analysis](methodology/statistical_analysis.qmd))
+- Four interactive modules with linked data tables ([User
+  Guide](user_guide.qmd))
+- A findings narrative tying the evidence to the four questions
+  ([Findings](findings.qmd))
+
+## Project Timeline
+
+```{r}
+# Project Timeline Gantt chart
+pacman::p_load(vistime, ggplot2)
+
+cutoff <- as.Date("2026-06-09")
+tasks <- data.frame(
+  task  = c("Project Proposal",
+            "Exploratory data analysis",
+            "R Quarto / Vercel",
+            "R Shiny App",
+            "Poster",
+            "User Guide"),
+  start = as.Date(c("2026-06-09",
+                    "2026-06-01",
+                    "2026-06-09",
+                    "2026-06-15",
+                    "2026-06-24",
+                    "2026-06-27")),
+  end   = as.Date(c("2026-06-11",
+                    "2026-06-10",
+                    "2026-07-03",
+                    "2026-07-03",
+                    "2026-07-03",
+                    "2026-07-03")),
+  stringsAsFactors = FALSE
+)
+green <- "#a8d5a2"
+red   <- "#e74c3c"
+
+events <- do.call(rbind, lapply(seq_len(nrow(tasks)), function(i) {
+  s <- tasks$start[i]; e <- tasks$end[i]; g <- tasks$task[i]
+  rows <- list()
+  if (s < cutoff) {
+    rows[[length(rows) + 1]] <- data.frame(
+      event = g, group = g,
+      start = s, end = min(e, cutoff), color = green,
+      stringsAsFactors = FALSE)
+  }
+  if (e > cutoff) {
+    rows[[length(rows) + 1]] <- data.frame(
+      event = g, group = g,
+      start = max(s, cutoff), end = e, color = red,
+      stringsAsFactors = FALSE)
+  }
+  do.call(rbind, rows)
+}))
+events$group <- factor(events$group, levels = tasks$task)
+
+p <- gg_vistime(
+  events,
+  col.event = "event",
+  col.group = "group",
+  col.start = "start",
+  col.end   = "end",
+  col.color = "color",
+  show_labels = FALSE,        
+  linewidth = 18              
+) +
+  geom_vline(xintercept = as.numeric(cutoff),
+             color = "red", linewidth = 1.2) +
+  scale_x_date(date_breaks = "15 days", date_labels = "%b %d") +
+  ggtitle("Project Timeline") +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 18),
+    panel.grid.minor = element_blank(),
+    axis.title = element_blank()
+  )
+
+print(p)
+
+
+ggsave("project_timeline.png", p, width = 9, height = 6, dpi = 150)
+
+
+```
+
+## Tools
+
+`R` · `Shiny` · `bslib` · `ggiraph` · `tidyverse` · `tidygraph`/`ggraph`
+· `DT` · `Quarto`

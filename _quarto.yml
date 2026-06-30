@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Apex"
+  description: "Inside the Embargo Breach. VAST Challenge 2026, Mini-Challenge 1"
+  navbar:
+    background: "#FFFFFF"
+    foreground: "#16181D"
+    left:
+      - text: "Proposal"
+        href: proposal.qmd
+      - text: "Methodology"
+        menu:
+          - text: "Data Preparation"
+            href: methodology/data_preparation.qmd
+          - text: "Statistical Analysis"
+            href: methodology/statistical_analysis.qmd
+          - text: "Data Exploration"
+            href: methodology/data_exploration.qmd
+      - text: "Findings"
+        href: findings.qmd
+      - text: "Poster"
+        href: poster.qmd
+      - text: "Meeting Minutes"
+        href: meeting_minutes.qmd
+    right:
+      - text: "The Team"
+        href: about.qmd
+      - text: "Shiny App"
+        menu:
+          - text: "User Guide"
+            href: user_guide.qmd
+          - text: "Launch App"
+            href: "https://junchenli.shinyapps.io/shiny-app/"
+      - icon: github
+        href: "https://github.com/JUNCHENLI2026/ISSS608_Project"
+
+format:
+  html:
+    theme:
+      - flatly
+      - assets/apex.scss
+    css: assets/styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    smooth-scroll: true
+    page-layout: full
+    grid:
+      body-width: 1000px

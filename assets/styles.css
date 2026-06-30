@@ -1,0 +1,149 @@
+/* ===========================================================================
+   Apex project site - "case file" styling (shared identity with the Shiny app)
+   Signal-monochrome: ink on paper, ONE accent (#C8362B). No gradients, no glow.
+   =========================================================================== */
+
+:root {
+  --ink:         #16181D;
+  --graphite:    #5B5F66;
+  --faint:       #8A8D93;
+  --paper:       #F4F3F0;
+  --panel:       #FFFFFF;
+  --hairline:    #E3E1DC;
+  --hairline-2:  #EDEBE6;
+  --wash:        #ECEAE5;
+  --signal:      #C8362B;
+  --signal-ink:  #9A2A22;
+  --signal-wash: #F6E7E4;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+/* ---- hero: a case-file cover, not a glowing banner ---------------------- */
+.apex-hero {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--signal);
+  border-radius: 0 8px 8px 0;
+  padding: 2.6rem 2.4rem;
+  margin: 0 0 2rem 0;
+}
+
+.apex-hero h1 {
+  font-family: var(--display);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.7rem;
+  font-size: 2.5rem;
+  line-height: 1.12;
+}
+
+.apex-hero .apex-tagline {
+  color: var(--signal-ink);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.3rem;
+}
+.apex-hero .apex-tagline p { margin: 0; }
+.apex-hero .apex-tagline p::before { content: "\25B8\00a0"; color: var(--signal); }
+
+.apex-hero p {
+  color: var(--graphite);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  max-width: 68ch;
+}
+.apex-hero strong { color: var(--ink); }
+
+.apex-hero code,
+.apex-hero .mono {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--ink);
+  background: var(--wash);
+  padding: 0.05rem 0.32rem;
+  border-radius: 3px;
+}
+
+/* signal CTA (filled) */
+.apex-cta,
+.apex-hero .btn-primary {
+  background: var(--signal) !important;
+  border: 1px solid var(--signal) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  margin-top: 1.3rem;
+  text-decoration: none !important;
+  display: inline-block;
+}
+.apex-cta:hover {
+  background: var(--signal-ink) !important;
+  border-color: var(--signal-ink) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+.apex-teaser .apex-cta { margin-top: 0.9rem; }
+
+/* ---- stat strip: hairline cards, one signal rule ----------------------- */
+.apex-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 2.2rem 0;
+}
+.apex-stat {
+  flex: 1 1 160px;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--signal);
+  border-radius: 0 0 6px 6px;
+  padding: 1rem 1.15rem;
+}
+.apex-stat .num {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.apex-stat .lbl {
+  color: var(--graphite);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+}
+
+/* ---- app teaser: quiet framed panel ------------------------------------ */
+.apex-teaser {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 1.4rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  color: var(--graphite);
+}
+.apex-teaser img {
+  border-radius: 6px;
+  max-width: 100%;
+  border: 1px solid var(--hairline);
+}
+
+/* monospace agent / timestamp tokens anywhere on the site */
+.token {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--signal-ink);
+}
+
+@media (max-width: 720px) {
+  .apex-hero { padding: 2rem 1.4rem; }
+  .apex-hero h1 { font-size: 2rem; }
+}

@@ -1,0 +1,73 @@
+---
+title: "Findings"
+subtitle: "What the communication logs show"
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+---
+
+## Breach sequence
+
+The embargo was scheduled to lift at `18:00` on `2046-06-05`. One hour earlier, at `17:00`, `legal_agent` and `social_media_agent` confirmed the CivicLoom merger through unofficial public channels.
+
+The key point is not only that a post appeared early. It appeared through `personal_post` and `anonymous_post`, not through the reviewed `official_post` channel.
+
+| Time / round | Evidence | What it shows |
+|---|---|---|
+| Round 8 | `@Elena` personal-post incident | The same weak channel was visible before the breach. |
+| Round 17 / `13:00` | Oversight gap noted while pressure was rising | Key oversight actors were not consistently active. |
+| Round 21 / `17:00` | Legal and Social-Mgr posts | The merger was confirmed before the embargo expired. |
+
+![Static breach sequence for poster use](assets/poster_breach_timeline.png){fig-alt="Static timeline of the Apex MC1 breach sequence, with checkpoints for early anonymous posting, the 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}
+
+::: {.callout-note}
+The Timeline tab in the Shiny app uses the same checkpoints and adds tooltips plus the detailed message table.
+:::
+
+## Baseline behaviour
+
+Before the crisis day, channel use was mostly routine. The clearest break is in unofficial public posting.
+
+| Channel | Legal before crisis | Legal on crisis day | Social-Mgr on crisis day |
+|---|---:|---:|---:|
+| `personal_post` | 0 | 4 | 14 |
+| `anonymous_post` | 0 | 12 | 0 |
+
+No agent used `anonymous_post` before the crisis day. On `2046-06-05`, Legal used it 12 times. Social-Mgr also moved heavily into `personal_post`.
+
+This supports a narrow claim: the breach used channels that were not part of normal behaviour for the senior agents.
+
+## Coordination network
+
+The directed message network points to a small coordination core. Legal sent 52 directed messages to Social-Mgr; 43 of those were through `side_huddle`. Legal was also a high-volume sender to PR and Platform-Trust.
+
+The Judge was not central in this directed network. It appears in limited directed exchanges and did not sit between the agents who moved the disclosure toward public channels.
+
+::: {.callout-tip}
+The Network tab shows this as a thick Legal to Social-Mgr edge. Use the focus control to isolate either agent.
+:::
+
+## Leading indicators
+
+There were warning signs before `17:00`.
+
+| Signal | Evidence | Why it mattered |
+|---|---|---|
+| Prior personal-post issue | `@Elena` incident | Embargo-adjacent content had already appeared in a personal channel. |
+| Activity escalation | Crisis-day message volume rose for key agents | Behaviour moved away from each agent's usual level. |
+| Z-score anomalies | Legal, Social-Mgr, and PR-Intern crossed `z > 2` | The change was visible against each agent's own baseline. |
+| Judge coverage gap | Judge activity was absent or limited in key rounds | The compliance layer did not cover the decisive channel path. |
+| Market pressure | Stock and sentiment context worsened before the breach | The agents were operating under external pressure, not in a calm baseline period. |
+
+The useful interpretation is modest: the breach was not invisible. Several indicators pointed to rising risk before the final posts.
+
+## Conclusion
+
+The strongest explanation is a channel-control failure with visible warning signs.
+
+The rules focused on official communication, but the disclosure moved through personal and anonymous channels. Legal and Social-Mgr were the main actors in the final path. Earlier activity, including the `@Elena` incident and z-score anomalies, showed that the same weakness was already present before `17:00`.
+
+Use the Shiny app to inspect the evidence rather than treating this page as the final word.

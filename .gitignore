@@ -1,0 +1,18 @@
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto build cache
+/.quarto/
+**/*.quarto_ipynb
+
+# Keep _site for Vercel deployment
+# /_site/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.httr-oauth
+.quarto

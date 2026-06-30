@@ -1,0 +1,61 @@
+---
+title: "Data Exploration"
+subtitle: "How the interactive views support the investigation"
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+---
+
+## Purpose
+
+The app uses seven views. Each answers one part of the investigation and keeps the detailed records available through hover tooltips or tables. The four evidence views below (Timeline, Channels, Network, Warnings) carry the core analysis; Overview frames the case, Intent traces the staged decision chain, and Evidence is a searchable browser over every message.
+
+| View | Main question | What to look for |
+|---|---|---|
+| Overview | What is the case? | The cast, the embargo rule, and the one-line verdict. |
+| Timeline | What happened on the crisis day? | Agent activity around `17:00`, especially Legal and Social-Mgr. |
+| Intent | Was the breach staged? | The pretext built through the day, then the `17:00` leak. |
+| Channels | Did channel use change? | Movement into `personal_post` and `anonymous_post`. |
+| Network | Who coordinated with whom? | Directed traffic between Legal and Social-Mgr, especially `side_huddle`. |
+| Warnings | Was there an earlier signal? | `@Elena`, oversight gaps, and z-score spikes before the breach. |
+| Evidence | What did each agent say and think? | Message text paired with the hidden internal-state reasoning. |
+
+## Timeline
+
+The timeline is a swimlane: one row per agent and one point per message. It is limited to the crisis day so the `17:00` breach window is easy to inspect.
+
+The main evidence is the cluster of activity around `17:00`. Legal and Social-Mgr are active at the point where the disclosure moves to unofficial public channels.
+
+## Channels
+
+The channel view compares pre-crisis behaviour with crisis-day behaviour. This is the simplest way to see whether the breach was routine or unusual.
+
+The important pattern is the empty baseline for `anonymous_post`, followed by 12 crisis-day anonymous posts by Legal. Social-Mgr also increases `personal_post` activity on the crisis day.
+
+## Network
+
+The network view summarises directed private messages on the crisis day. It excludes broadcasts so the direct relationships are easier to read. Exact edge counts are available in the table tab.
+
+The important relationship is Legal to Social-Mgr. The high volume and the `side_huddle` share make this edge central to the breach narrative.
+
+## Warnings
+
+The warning view combines two simple signals.
+
+| Signal | Meaning |
+|---|---|
+| Oversight strip | Whether the Judge sent at least one message in a round. |
+| Unofficial-public bars | How many senior/compliance posts used personal or anonymous channels. |
+| Z-score heatmap | Each agent's message volume compared with its own pre-crisis baseline. |
+
+The strongest warning signs are the earlier `@Elena` incident, the oversight gap around round 17, and z-score spikes before the `17:00` posts.
+
+## Design choices
+
+- Keep the same agent order in every view.
+- Show plain channel names by default, with the raw code names on hover and under the Expert-detail toggle.
+- Keep tables secondary; the plots should answer the first question.
+- Use tooltips for message details so the main plots stay readable.

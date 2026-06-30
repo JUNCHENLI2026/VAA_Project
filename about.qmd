@@ -1,0 +1,59 @@
+---
+title: "The Team"
+subtitle: "Apex: VAST Challenge 2026, Mini-Challenge 1"
+---
+
+**Apex** is a student group for ISSS608 Visual Analytics. This project synthesises the group's individual take-home analyses into one integrated Quarto website and Shiny application.
+
+The team worked collaboratively to transform individual analytical findings into a complete visual analytics system. The work was divided across data analysis, visual storytelling, technical implementation, quality control, and final website completion.
+
+## Members & Contributions
+
+### Charles Jr Ancheta: *primary analysis and visual insight design*
+
+Charles's analysis provides the main analytical foundation for the project. His work supports the data wrangling logic, derived fields, palette choices, and insight framing used across the final project website and Shiny application.
+
+The canonical data pipeline, including the use of `simplifyVector = FALSE` and `purrr::imap`, follows the structure of his analysis. The Timeline, Channel Heatmap, and Network modules also draw strongly from his analytical approach.
+
+- Analysis: <https://charles-vaa-journey.vercel.app/TH_EX/TH_EX02/TH_EX02.html>
+
+### Alvin Matthew: *supplementary analysis and leading-indicator views*
+
+Alvin contributes supplementary analytical views that strengthen the project's interpretation of early warning signals and behavioural shifts.
+
+His work is reflected in the **Leading Indicators** module, including the activity-concentration heatmap, cognitive-dissonance table, market-pressure versus agent-activity comparison, and message-length complexity chart. His `fromJSON(flatten = TRUE)` and `unnest` pipeline also provides a useful cross-check against the canonical wrangling workflow.
+
+- Analysis: <https://isss-608-vaa-lac.vercel.app/Take-home_Ex/Take-home_ex02.html>
+
+### JUNCHEN LI: *technical integration, quality assurance, and website completion*
+
+JUNCHEN LI was responsible for turning the team’s analytical ideas and visualisation plans into a complete and usable project website. His role focused on technical integration, debugging, missing-content completion, and final quality control.
+
+He checked and revised Quarto rendering issues, corrected broken file paths, fixed missing data objects, updated incomplete sections, and ensured that tables, charts, and project pages could display correctly. He also helped connect the data preparation workflow with later analysis pages by saving and reusing prepared `.rds` files.
+
+In addition, JUNCHEN LI improved the consistency of the website structure by updating navigation links, checking Shiny App integration, reviewing missing materials, and polishing page-level outputs. This role was important because the project required not only individual analysis, but also a stable, reproducible, and well-organised final submission.
+
+## How the Analyses Combined
+
+| Contribution | Main Source / Responsibility |
+|----|----|
+| Data-prep pattern, derived fields, palettes, and core insight framing | Charles Jr Ancheta |
+| Timeline, Channel Heatmap, and Network module logic | Charles Jr Ancheta |
+| Leading-indicator supplementary views | Alvin Matthew |
+| Activity concentration, cognitive dissonance, and market-pressure comparison | Alvin Matthew |
+| Technical integration, debugging, file-path correction, and page completion | JUNCHEN LI |
+| Quarto website quality control and Shiny App integration checking | JUNCHEN LI |
+| Within-agent z-score model and final interpretation | Joint team effort |
+| Final project website structure and submission readiness | Joint team effort |
+
+## Collaboration Process
+
+The team combined individual take-home analyses into a shared project direction. Charles and Alvin focused mainly on analytical findings, visual interpretation, methodology refinement, and poster development. JUNCHEN LI focused mainly on ensuring that the website, code outputs, saved data files, and missing project materials were properly connected and rendered.
+
+This division of work allowed the team to balance analytical depth with technical completeness. The final project therefore reflects both the analytical contributions from the individual studies and the technical work required to make the project reproducible and presentable as a complete visual analytics application.
+
+## Acknowledgements
+
+Built for the [VAST Challenge 2026, Mini-Challenge 1](https://vast-challenge.github.io/2026/MC1.html).
+
+The TenantThread / CivicLoom scenario is based on the fictional dataset provided by the VAST Challenge.

@@ -1,0 +1,82 @@
+---
+title: "Shiny App User Guide"
+subtitle: "Seven tabs for checking the evidence"
+execute:
+  echo: false
+format:
+  html:
+    code-tools: false
+    code-fold: false
+---
+
+[Launch the Shiny App](https://junchenli.shinyapps.io/shiny-app/){.apex-cta}
+
+## How to use the app
+
+The app is organised around seven tabs. Start with Overview, then use the evidence tabs in order; the defaults already show the main evidence.
+
+| Tab | Use it to check |
+|---|---|
+| Overview | The case, cast, and route through the evidence. |
+| Timeline | What happened around `17:00` on the crisis day. |
+| Intent | Whether the breach was staged through earlier steps. |
+| Channels | Whether channel use changed from baseline to crisis day. |
+| Network | Which agents coordinated directly. |
+| Warnings | Whether risk signals appeared before the breach. |
+| Evidence | The raw messages and hidden internal-state text. |
+
+Hover over plot elements to see the underlying message, count, or round details. Use the table view only when you need the records behind the plot.
+
+## Timeline
+
+Use this first. It shows the main crisis-day checkpoints as an evidence sequence.
+
+Look for:
+
+- Early Legal activity in `anonymous_post`.
+- The `13:00` oversight gap.
+- `side_huddle` coordination before `17:00`.
+- The `17:00` public confirmation before the `18:00` embargo lift.
+
+The evidence focus control switches the plot and table between all checkpoints, the breach path, and oversight-related records.
+
+## Channels
+
+Use this to compare normal channel use with crisis-day channel use.
+
+Look for:
+
+- Legal's move into `anonymous_post`.
+- Social-Mgr's move into `personal_post`.
+- The difference between pre-crisis and crisis-day cells.
+
+The phase control switches the plot and table between pre-crisis, crisis day, or both side by side.
+
+## Network
+
+Use this to inspect directed communication.
+
+Look for:
+
+- Legal to Social-Mgr traffic.
+- Edges dominated by `side_huddle`.
+- Whether the Judge is central or peripheral.
+
+The focus control isolates one agent's direct contacts in both the plot and table. Use the data table when exact counts matter.
+
+## Warnings
+
+Use this after the main breach path. It checks whether the breach had earlier signals.
+
+Look for:
+
+- The `@Elena` incident.
+- Rounds where the Judge is silent.
+- Unofficial-public posts by senior/compliance agents.
+- Z-score cells above `2`.
+
+The warning view does not prove intent by itself. It shows where the logs gave earlier reasons to inspect the agents more closely.
+
+## Evidence
+
+Use this when you need the underlying record. Filter by agent, channel, phase, merger mentions, hidden thoughts, or plain-text search.

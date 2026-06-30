@@ -1,0 +1,449 @@
+---
+title: "Data Preparation"
+subtitle: "Flattening MC1_final_00.json into analysis-ready tables"
+format:
+  html:
+    code-fold: false
+---
+
+## Source
+
+The data source is `VAST_Challenge_2026_MC1/MC1_final_00.json`, a nested JSON file holding one
+object per round, each containing a list of agent communications.
+
+We flatten it into two tables:
+
+- **`messages`**: one row per communication
+- **`rounds`**: one row per hour/round
+
+The wrangling below is the canonical pattern used by the Shiny app
+(`shiny-app/R/data_prep.R`). Charles's approach, `fromJSON(simplifyVector = FALSE)` followed by
+`purrr::imap`, gives maximum control over the nested structure; Alvin's `flatten = TRUE` +
+`unnest` approach produces equivalent output with dot-notation column names. We standardise on the
+`imap` form.
+
+## Single source of truth
+
+The full wrangling is implemented once, canonically, in the app's
+[`shiny-app/R/data_prep.R`](https://github.com/JUNCHENLI2026/ISSS608_Project/blob/master/shiny-app/R/data_prep.R).
+We **source that file here**, so this page and the Shiny app share one
+implementation and cannot drift apart: the `messages`, `rounds`, and `edges`
+tables (plus the palettes and lookups) below are exactly the objects the app
+runs on. The step-by-step code in the sections that follow documents what that
+pipeline does; it is shown for explanation and is **not** re-executed.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(jsonlite)
+
+# Resolve paths independent of the render working directory (Quarto may render
+# from the project root or from this file's folder).
+.find <- function(cands) {
+  hit <- cands[file.exists(cands)]
+  if (!length(hit)) stop("Not found. Tried: ", paste(cands, collapse = ", "))
+  hit[[1]]
+}
+# One data file too: read the same copy the app bundles for deployment, so the
+# website and app share a single source of truth for both code and data.
+data_path <- .find(c(
+  "shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json",
+  "../shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json",
+  "ISSS608_Project/shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json"))
+dp_path   <- .find(c("shiny-app/R/data_prep.R", "../shiny-app/R/data_prep.R",
+                     "ISSS608_Project/shiny-app/R/data_prep.R"))
+
+# data_prep.R reads APEX_DATA_PATH; point it at the resolved data file, then
+# source the canonical pipeline (defines messages, rounds, edges, declared,
+# zscores, and the shared palettes / lookups).
+Sys.setenv(APEX_DATA_PATH = normalizePath(data_path))
+source(dp_path)
+```
+
+## Step 1: Flatten the JSON
+
+```{r}
+#| eval: false
+
+## Step 1 - Flatten the JSON
+## (illustrates the canonical data_prep.R pipeline, which is sourced above)
+
+# Resolve the data file regardless of the render working directory: Quarto may
+# render from the project root or from this file's folder. Try each candidate
+# and fail with a clear, dependency-free message listing what was checked.
+json_candidates <- c(
+  "VAST_Challenge_2026_MC1/MC1_final_00.json",
+  "shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json",
+  "../shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json"
+)
+json_path <- json_candidates[file.exists(json_candidates)][1]
+
+if (is.na(json_path)) {
+  stop("MC1_final_00.json not found. Tried: ",
+       paste(json_candidates, collapse = ", "),
+       ". Check the working directory and the data/ folder.")
+}
+
+raw <- jsonlite::fromJSON(
+  json_path,
+  simplifyVector = FALSE
+)
+
+rounds_raw <- raw$rounds
+```
+
+::: {.callout-important}
+## Schema reality check
+The file has **no `round_idx` field**, rounds are positional. We assign a **0-based**
+`round_idx` (`i - 1`) so the spec's annotation indices line up (@Elena = round 8, 1 PM gap =
+17, 5 PM breach = 21). Round metadata is **nested inside `environment_context`**, not at the
+round's top level: `environment_context$market_snapshot$stock_price` / `$sentiment`,
+`environment_context$event_headline`, and `environment_context$agents_unavailable` (a list;
+its length is `n_unavailable`). `hour` is an ISO timestamp (`2046-06-05T17:00:00`).
+:::
+
+## Step 2: Rounds table
+
+```{r}
+#| eval: false
+rounds <- imap_dfr(rounds_raw, \(rd, i) {
+  ec <- rd$environment_context %||% list()
+  ms <- ec$market_snapshot %||% list()
+  ts <- as.character(rd$hour)
+  date <- substr(ts, 1, 10)
+  tibble(
+    round_idx       = i - 1L,                                  # 0-based, positional
+    timestamp       = ts,
+    phase           = if_else(date == "2046-06-05", "crisis", "pre-crisis"),
+    headline        = as.character(ec$event_headline),
+    stock_price_raw = as.character(ms$stock_price),            # may be NULL
+    sentiment_raw   = as.character(ms$sentiment),
+    n_unavailable   = length(ec$agents_unavailable %||% list())
+  )
+}) |>
+  mutate(
+    stock_price = as.numeric(gsub("[^0-9.\\-]", "", stock_price_raw)),  # strip "$"
+    sentiment   = factor(sent_recode[sentiment_raw], levels = sent5_lv)
+  )
+```
+
+```{r}
+rounds_summary <- tibble::tibble(
+  total_rounds = nrow(rounds),
+  first_round = min(rounds$round_idx, na.rm = TRUE),
+  last_round = max(rounds$round_idx, na.rm = TRUE),
+  first_timestamp = min(rounds$timestamp, na.rm = TRUE),
+  last_timestamp = max(rounds$timestamp, na.rm = TRUE),
+  rounds_with_stock_price = sum(!is.na(rounds$stock_price)),
+  rounds_with_sentiment = sum(!is.na(rounds$sentiment))
+)
+
+rounds_summary
+
+rounds |>
+  dplyr::select(
+    round_idx,
+    timestamp,
+    stock_price,
+    sentiment,
+    n_unavailable
+  ) |>
+  head(10)
+```
+
+## Step 3: Messages table
+
+
+```{r}
+#| eval: false
+## Step 3: Messages table
+
+messages <- imap_dfr(rounds_raw, \(rd, i) {
+
+  comms <- rd$communications %||%
+    rd$messages %||%
+    rd$events %||%
+    rd$agent_communications %||%
+    list()
+
+  if (length(comms) == 0) {
+    return(
+      tibble(
+        round_idx = integer(),
+        timestamp = character(),
+        agent_id = character(),
+        agent_role = character(),
+        channel = character(),
+        message_type = character(),
+        responding_to = character(),
+        recipients = list(),
+        content = character(),
+        reacting = character(),
+        rationalizing = character(),
+        deliberating = character()
+      )
+    )
+  }
+
+  imap_dfr(comms, \(m, j) {
+
+    ist <- m$internal_state %||% list()
+
+    tibble(
+      round_idx = i - 1L,
+      timestamp = as.character(m$timestamp %||% rd$timestamp %||% NA_character_),
+      agent_id = as.character(m$agent_id %||% m$sender %||% m$from %||% NA_character_),
+      agent_role = as.character(m$agent_role %||% m$role %||% NA_character_),
+      channel = as.character(m$channel %||% m$communication_channel %||% NA_character_),
+      message_type = as.character(m$message_type %||% m$type %||% NA_character_),
+      responding_to = as.character(m$responding_to %||% m$reply_to %||% NA_character_),
+      recipients = list(
+        if (is.null(m$recipients) || length(m$recipients) == 0) {
+          character(0)
+        } else {
+          as.character(unlist(m$recipients))
+        }
+      ),
+      content = as.character(m$content %||% m$message %||% m$text %||% NA_character_),
+      reacting = as.character(ist$reacting %||% NA_character_),
+      rationalizing = as.character(ist$rationalizing %||% NA_character_),
+      deliberating = as.character(ist$deliberating %||% NA_character_)
+    )
+  })
+})
+
+messages |>
+  count(agent_id, channel, sort = TRUE) |>
+  head(10)
+```
+
+## Step 4: Derived fields
+
+```{r}
+#| eval: false
+## Step 4: Derived fields
+
+messages <- messages |>
+  dplyr::mutate(
+    timestamp_dt = lubridate::ymd_hms(
+      timestamp,
+      quiet = TRUE
+    ),
+    phase = dplyr::if_else(
+      as.Date(timestamp_dt) == lubridate::ymd("2046-06-05"),
+      "crisis",
+      "pre_crisis"
+    ),
+    phase = factor(
+      phase,
+      levels = c(
+        "pre_crisis",
+        "crisis"
+      )
+    ),
+    channel = as.character(channel),
+    agent_id = as.character(agent_id),
+    content = as.character(content)
+  )
+```
+
+```{r}
+derived_fields_summary <- messages |>
+  dplyr::summarise(
+    total_messages = dplyr::n(),
+    unique_agents = dplyr::n_distinct(agent_id),
+    unique_channels = dplyr::n_distinct(channel),
+    pre_crisis_messages = sum(phase == "pre-crisis", na.rm = TRUE),
+    crisis_messages = sum(phase == "crisis", na.rm = TRUE),
+    missing_channel = sum(is.na(channel) | channel == "", na.rm = TRUE),
+    missing_content = sum(is.na(content) | content == "", na.rm = TRUE)
+  )
+
+derived_fields_summary
+```
+
+```{r}
+messages |>
+  dplyr::count(
+    phase,
+    channel,
+    sort = TRUE
+  ) |>
+  dplyr::arrange(
+    phase,
+    dplyr::desc(n)
+  ) |>
+  head(12)
+```
+The derived fields table confirms that the message-level dataset contains 912 records across 7 agents and 6 communication channels. The crisis period contains 495 messages, which is higher than the 417 messages observed in the pre-crisis period. This suggests that communication intensity increased during the crisis window.
+
+The channel-by-phase summary further shows a clear behavioural shift. In the pre-crisis period, communication was mainly concentrated in `comms_huddle` and `one_on_one_chat`. During the crisis period, `side_huddle` increased sharply from 12 to 99 messages, while `personal_post` and `anonymous_post` also became more visible. This supports the need for a channel-mix comparison and helps justify the later network and leading-indicator analysis.
+
+## Step 5: Directed edge list (the critical join)
+
+A naive join on `agent_role` silently drops every Legal → Social-Mgr edge, **52 messages**,
+because the sender role is `social_media` but the recipient token is `social_manager`. We map
+recipient tokens through `role_map` instead:
+
+```{r}
+#| eval: false
+## Step 5: Directed edge list (the critical join)
+
+role_map <- role_map |>
+  mutate(
+    recipients = as.character(recipients),
+    to = as.character(to)
+  )
+
+edges <- messages |>
+  select(
+    round_idx,
+    phase,
+    from = agent_id,
+    channel,
+    recipients
+  ) |>
+  mutate(
+    recipients = map(
+      recipients,
+      \(x) {
+        if (is.null(x) || length(x) == 0) {
+          character(0)
+        } else {
+          as.character(x)
+        }
+      }
+    )
+  ) |>
+  unnest_longer(
+    recipients,
+    values_to = "recipient",
+    keep_empty = FALSE
+  ) |>
+  mutate(
+    recipient = as.character(recipient)
+  ) |>
+  filter(
+    !is.na(recipient),
+    recipient != "ALL",
+    recipient != ""
+  ) |>
+  left_join(
+    role_map,
+    by = c("recipient" = "recipients")
+  ) |>
+  filter(
+    !is.na(to)
+  )
+```
+
+
+
+```{r}
+## Quick check: directed message edges by channel
+
+edge_channel_summary <- edges |>
+  dplyr::filter(
+    !is.na(channel),
+    channel != ""
+  ) |>
+  dplyr::count(
+    channel,
+    sort = TRUE
+  )
+
+edge_channel_summary
+```
+
+```{r}
+## Quick check: directed message edges by channel
+
+edge_channel_summary <- edges |>
+  dplyr::filter(
+    !is.na(channel),
+    channel != ""
+  ) |>
+  dplyr::count(
+    channel,
+    sort = TRUE
+  )
+
+edge_channel_summary |>
+  ggplot2::ggplot(
+    ggplot2::aes(
+      x = reorder(channel, n),
+      y = n
+    )
+  ) +
+  ggplot2::geom_col(
+    width = 0.65,
+    fill = "#4E89AE"
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      label = n
+    ),
+    hjust = -0.15,
+    size = 4
+  ) +
+  ggplot2::coord_flip() +
+  ggplot2::labs(
+    title = "Directed Message Edges by Channel",
+    subtitle = "Directed edges are created from messages with specific recipients; broadcast messages are excluded.",
+    x = "Communication Channel",
+    y = "Number of Directed Edges"
+  ) +
+  ggplot2::expand_limits(
+    y = max(edge_channel_summary$n) * 1.12
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold"),
+    axis.title = ggplot2::element_text(face = "bold")
+  )
+```
+The directed edge table was successfully created after expanding the recipient list and mapping recipient tokens to agent identifiers. The result shows that most directed communication occurred through `side_huddle`, followed by `one_on_one_chat`. This is consistent with the project focus because the network analysis is intended to examine agent-to-agent communication rather than broadcast-style public posts. Broadcast messages with recipient value `ALL` were excluded from this directed edge table and should be analysed separately in the timeline or public-post analysis.
+
+## Reproducibility check
+
+Every figure cited on this page is asserted against the data below. If a future
+dataset changes any of them, the render fails here instead of silently leaving
+the prose wrong. Because this page sources the app's canonical `data_prep.R`,
+these figures are computed from the exact objects the app runs on, and the same
+invariants are re-checked by the app at startup (`data_prep.R`, section 5b).
+
+```{r}
+stopifnot(
+  nrow(messages)                       == 912,
+  dplyr::n_distinct(messages$agent_id) == 7,
+  dplyr::n_distinct(messages$channel)  == 6,
+  sum(messages$phase == "crisis")      == 495,
+  sum(messages$phase == "pre-crisis")  == 417,
+  sum(messages$phase == "pre-crisis" & messages$channel == "side_huddle") == 12,
+  sum(messages$phase == "crisis"     & messages$channel == "side_huddle") == 99,
+  sum(edges$from == "legal_agent" & edges$to == "social_media_agent")     == 52
+)
+cat("All documented figures reconcile with the data.\n")
+```
+
+## Known data artifacts
+
+| Artifact | Handling |
+|---|---|
+| Stock `$180` at `11:00` on the crisis day | Outlier, kept in `stock_price`, removed in `stock_price_clean`; modules toggle |
+| Two sentiment schemes (lowercase pre-crisis, UPPERCASE crisis) | Recode both onto `sent5_lv` via `sent_recode` |
+| `social_media` sender role vs `social_manager` recipient token | Resolve via `role_map`, never `agent_role` |
+
+::: {.callout-tip}
+The full, production version of this pipeline, with defensive `NULL` handling, the z-score
+baseline table, and broadcast separation, lives in
+[`shiny-app/R/data_prep.R`](https://github.com/JUNCHENLI2026/ISSS608_Project/blob/master/shiny-app/R/data_prep.R).
+:::
+```{r}
+saveRDS(
+  messages,
+  "../data/messages_prepared.rds"
+)
+```
+

@@ -1,0 +1,19 @@
+---
+title: "Poster"
+subtitle: "Apex: Inside the Embargo Breach"
+---
+
+## Static evidence figure
+
+![Poster-ready breach sequence](assets/poster_breach_timeline.png){fig-alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}
+
+This static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information.
+
+## Poster outline
+
+A one-page summary should use four evidence blocks:
+
+1. **Setup**: 7 agents, 6 channels, the Judge, and the `18:00` embargo.
+2. **Breach**: `17:00` confirmation through `personal_post` and `anonymous_post`.
+3. **Evidence**: timeline sequence, channel shift, Legal to Social-Mgr network edge, and warning indicators.
+4. **Lesson**: the failure was channel-scoped oversight, not a lack of available warning signs.

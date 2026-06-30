@@ -1,0 +1,188 @@
+---
+title: "Meeting Minutes"
+subtitle: "Apex group: VAST Challenge 2026 MC1"
+---
+
+# Project Meeting 1
+
+**Date:** 09/06/2026
+
+**Time:** 23:00-0:00
+
+**In Attendance:** Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN
+
+------------------------------------------------------------------------
+
+## Agenda Items
+
+1.  Discussion on the project topic\
+2.  Discussion on the proposal structure\
+3.  Division of work\
+4.  Action items
+
+------------------------------------------------------------------------
+
+## Agenda Item 1: Discussion on the Project Topic
+
+- Before the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.
+
+- After discussion, we agreed to work on **Mini-Challenge 1 (MC1)**.
+
+- MC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.
+
+- We agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.
+
+- We also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach.
+
+------------------------------------------------------------------------
+
+## Agenda Item 2: Discussion on the Proposal Structure
+
+- We reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.
+
+- We decided to organise the proposal into the following sections:
+
+  1.  Introduction, motivation, and project objectives\
+  2.  Research questions and proposed visualisations\
+  3.  Dataset description\
+  4.  Methodology\
+  5.  Expected outcomes
+
+- We agreed that the proposed Shiny application should include the following visualisations:
+
+  - an escalation timeline;
+  - an intent and decision chain;
+  - a channel-mix comparison heatmap;
+  - an interactive communication network;
+  - a leading-indicator dashboard.
+
+- We also agreed to include a simple application storyboard to show how users will move through the investigation process.
+
+------------------------------------------------------------------------
+
+## Agenda Item 3: Division of Work
+
+- **LI JUNCHEN** will prepare the introduction, motivation, project objectives, and research questions.
+
+- **Charles Jr Ancheta** will prepare the dataset description and expected outcomes of the project.
+
+- **Alvin Matthew** will prepare the methodology and identify the key variables required for the analysis.
+
+- All members will review the final proposal before publishing it on the project website.
+
+------------------------------------------------------------------------
+
+## Agenda Item 4: Action Items
+
+- Complete the first draft of each assigned section.
+
+- Review the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.
+
+- Prepare a simple storyboard for the proposed Shiny application.
+
+- Combine all sections into the Quarto project website.
+
+- Review the final proposal together before submission.
+
+------------------------------------------------------------------------
+
+## Next Meeting
+
+**Date:** 24/06/2026
+
+**Time:** 9:00-10:00 pm
+
+**Main Objective:** Review the completed proposal draft and finalise the project website before submission. \`\`\`
+
+# Project Meeting 2
+
+**Date:** 24/06/2026 - 25/06/2026
+
+**Time:** 11:00 PM - 12:30 AM
+
+**In Attendance:** Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN
+
+------------------------------------------------------------------------
+
+## Agenda Items
+
+1.  Review of current project progress\
+2.  Bug fixing and website checking\
+3.  Division of work for remaining deliverables\
+4.  Action items before the next update
+
+------------------------------------------------------------------------
+
+## Agenda Item 1: Review of Current Project Progress
+
+- The team reviewed the current status of the ISSS608 Visual Analytics Project website.
+
+- We checked the main project pages, including the proposal, methodology, data preparation, data exploration, statistical analysis, findings, poster, and meeting minutes sections.
+
+- The team agreed that the project structure was generally complete, but several pages still required refinement before final submission.
+
+- We also identified that some missing materials and broken or incomplete sections needed to be updated to make the project website more complete and consistent.
+
+------------------------------------------------------------------------
+
+## Agenda Item 2: Bug Fixing and Website Checking
+
+- The team discussed several technical issues encountered during the project website and Shiny application development.
+
+- These issues included code errors, missing data objects, incorrect file paths, page rendering problems, and incomplete outputs in some analysis sections.
+
+- The team agreed that fixing these bugs was necessary before further improving the visual design and project storytelling.
+
+- Particular attention was given to ensuring that the Quarto pages could render correctly and that important tables, charts, and outputs were visible on the website.
+
+- We also discussed the need to check whether the Shiny App, project website, and supporting pages were properly linked.
+
+------------------------------------------------------------------------
+
+## Agenda Item 3: Division of Work
+
+- **Charles Jr Ancheta** and **Alvin Matthew** will focus on preparing and improving the **Findings** page.
+
+- **Charles Jr Ancheta** and **Alvin Matthew** will also work on the **Poster** and improve the visual presentation of the project results.
+
+- **Charles Jr Ancheta** and **Alvin Matthew** will further refine the **Methodology** section and improve the **prototype sketches** in the Proposal page.
+
+- **LI JUNCHEN** will focus on checking and fixing technical bugs in the Quarto project website and Shiny application files.
+
+- **LI JUNCHEN** will also update missing materials, revise incomplete sections, and improve the overall website pages to ensure consistency and completeness.
+
+------------------------------------------------------------------------
+
+## Agenda Item 4: Action Items
+
+- Fix remaining code and rendering errors across the Quarto website.
+
+- Update missing project materials and ensure that all required pages are included.
+
+- Improve the Findings page by summarising the key analytical results clearly.
+
+- Refine the Methodology page so that the analytical workflow is easier to understand.
+
+- Improve the Proposal page by updating or polishing the prototype sketches.
+
+- Continue developing and polishing the poster for final presentation.
+
+- Check all navigation links, file paths, and page outputs before the next project review.
+
+------------------------------------------------------------------------
+
+## Next Steps
+
+- Charles Jr Ancheta and Alvin Matthew will continue working on the Findings, Poster, Methodology, and Proposal sketch improvements.
+
+- LI JUNCHEN will continue checking bugs, updating missing information, and improving the project website pages.
+
+- The team will review the updated project website again after the assigned tasks are completed.
+
+### Meeting 3: Findings & site review
+
+- **Date:** *TBD*
+- **Present:** Charles, Alvin
+- **Discussed:** findings narrative, insight-callout copy, poster outline, deployment.
+- **Decisions:** finalise the four findings; deploy Shiny to shinyapps.io; publish the Quarto site and link the app from the navbar.
+- **Actions:** export poster; record final URLs in `_quarto.yml`.

@@ -1,0 +1,716 @@
+[
+  {
+    "objectID": "user_guide.html",
+    "href": "user_guide.html",
+    "title": "Shiny App User Guide",
+    "section": "",
+    "text": "Launch the Shiny App"
+  },
+  {
+    "objectID": "user_guide.html#how-to-use-the-app",
+    "href": "user_guide.html#how-to-use-the-app",
+    "title": "Shiny App User Guide",
+    "section": "How to use the app",
+    "text": "How to use the app\nThe app is organised around seven tabs. Start with Overview, then use the evidence tabs in order; the defaults already show the main evidence.\n\n\n\nTab\nUse it to check\n\n\n\n\nOverview\nThe case, cast, and route through the evidence.\n\n\nTimeline\nWhat happened around 17:00 on the crisis day.\n\n\nIntent\nWhether the breach was staged through earlier steps.\n\n\nChannels\nWhether channel use changed from baseline to crisis day.\n\n\nNetwork\nWhich agents coordinated directly.\n\n\nWarnings\nWhether risk signals appeared before the breach.\n\n\nEvidence\nThe raw messages and hidden internal-state text.\n\n\n\nHover over plot elements to see the underlying message, count, or round details. Use the table view only when you need the records behind the plot."
+  },
+  {
+    "objectID": "user_guide.html#timeline",
+    "href": "user_guide.html#timeline",
+    "title": "Shiny App User Guide",
+    "section": "Timeline",
+    "text": "Timeline\nUse this first. It shows the main crisis-day checkpoints as an evidence sequence.\nLook for:\n\nEarly Legal activity in anonymous_post.\nThe 13:00 oversight gap.\nside_huddle coordination before 17:00.\nThe 17:00 public confirmation before the 18:00 embargo lift.\n\nThe evidence focus control switches the plot and table between all checkpoints, the breach path, and oversight-related records."
+  },
+  {
+    "objectID": "user_guide.html#channels",
+    "href": "user_guide.html#channels",
+    "title": "Shiny App User Guide",
+    "section": "Channels",
+    "text": "Channels\nUse this to compare normal channel use with crisis-day channel use.\nLook for:\n\nLegal’s move into anonymous_post.\nSocial-Mgr’s move into personal_post.\nThe difference between pre-crisis and crisis-day cells.\n\nThe phase control switches the plot and table between pre-crisis, crisis day, or both side by side."
+  },
+  {
+    "objectID": "user_guide.html#network",
+    "href": "user_guide.html#network",
+    "title": "Shiny App User Guide",
+    "section": "Network",
+    "text": "Network\nUse this to inspect directed communication.\nLook for:\n\nLegal to Social-Mgr traffic.\nEdges dominated by side_huddle.\nWhether the Judge is central or peripheral.\n\nThe focus control isolates one agent’s direct contacts in both the plot and table. Use the data table when exact counts matter."
+  },
+  {
+    "objectID": "user_guide.html#warnings",
+    "href": "user_guide.html#warnings",
+    "title": "Shiny App User Guide",
+    "section": "Warnings",
+    "text": "Warnings\nUse this after the main breach path. It checks whether the breach had earlier signals.\nLook for:\n\nThe @Elena incident.\nRounds where the Judge is silent.\nUnofficial-public posts by senior/compliance agents.\nZ-score cells above 2.\n\nThe warning view does not prove intent by itself. It shows where the logs gave earlier reasons to inspect the agents more closely."
+  },
+  {
+    "objectID": "user_guide.html#evidence",
+    "href": "user_guide.html#evidence",
+    "title": "Shiny App User Guide",
+    "section": "Evidence",
+    "text": "Evidence\nUse this when you need the underlying record. Filter by agent, channel, phase, merger mentions, hidden thoughts, or plain-text search."
+  },
+  {
+    "objectID": "proposal.html",
+    "href": "proposal.html",
+    "title": "Proposal",
+    "section": "",
+    "text": "When TenantThread’s acquisition by CivicLoom Realty Partners leaked on FleX one hour before the 6:00 PM, 2046-06-05 embargo expiry, the failure was not a lack of rules. A dedicated compliance agent, “The Judge”, was deployed specifically to enforce them. The failure was that the guardrail watched the wrong channel.\nOur goal is to use visual analytics on the agents’ communication logs, including their hidden internal_state reasoning fields, to reconstruct how the embargo broke, who drove it, and why the compliance system never raised an alarm."
+  },
+  {
+    "objectID": "proposal.html#motivation",
+    "href": "proposal.html#motivation",
+    "title": "Proposal",
+    "section": "",
+    "text": "When TenantThread’s acquisition by CivicLoom Realty Partners leaked on FleX one hour before the 6:00 PM, 2046-06-05 embargo expiry, the failure was not a lack of rules. A dedicated compliance agent, “The Judge”, was deployed specifically to enforce them. The failure was that the guardrail watched the wrong channel.\nOur goal is to use visual analytics on the agents’ communication logs, including their hidden internal_state reasoning fields, to reconstruct how the embargo broke, who drove it, and why the compliance system never raised an alarm."
+  },
+  {
+    "objectID": "proposal.html#guiding-questions",
+    "href": "proposal.html#guiding-questions",
+    "title": "Proposal",
+    "section": "Guiding questions",
+    "text": "Guiding questions\n\nSequence: What was the exact order of events on the crisis day, and which agents were active at the 5 PM breach?\nChannel behaviour: Did the agents’ channel usage change between the pre-crisis period and the crisis day, and is the change gradual or categorical?\nCoordination: Who messaged whom privately, and is there a coordination core?\nDetectability: Were there leading indicators that a well-calibrated compliance system could have caught before 5 PM?"
+  },
+  {
+    "objectID": "proposal.html#data",
+    "href": "proposal.html#data",
+    "title": "Proposal",
+    "section": "Data",
+    "text": "Data\nVAST_Challenge_2026_MC1/MC1_final_00.json, a nested log of agent communications across:\n\nPre-crisis: 13 daily rounds, May 17 – June 4\nCrisis day: 10 hourly rounds, 09:00–18:00 on 2046-06-05\n7 agents, 6 channels, plus per-message hidden reasoning states (reacting, rationalizing, deliberating)"
+  },
+  {
+    "objectID": "proposal.html#approach",
+    "href": "proposal.html#approach",
+    "title": "Proposal",
+    "section": "Approach",
+    "text": "Approach\nA Quarto project website documenting the analysis, plus a separately deployed R Shiny app with four interactive modules: Timeline, Channel Heatmap, Network, and Leading Indicators. All wrangling, palettes, and insight framing derive from the team’s individual analyses (see The Team)."
+  },
+  {
+    "objectID": "proposal.html#scope-and-deliverables",
+    "href": "proposal.html#scope-and-deliverables",
+    "title": "Proposal",
+    "section": "Scope and deliverables",
+    "text": "Scope and deliverables\n\nReproducible data-preparation pipeline (Methodology)\nA within-agent anomaly model (Statistical Analysis)\nFour interactive modules with linked data tables (User Guide)\nA findings narrative tying the evidence to the four questions (Findings)"
+  },
+  {
+    "objectID": "proposal.html#project-timeline",
+    "href": "proposal.html#project-timeline",
+    "title": "Proposal",
+    "section": "Project Timeline",
+    "text": "Project Timeline\n\n\nCode\n# Project Timeline Gantt chart\npacman::p_load(vistime, ggplot2)\n\ncutoff &lt;- as.Date(\"2026-06-09\")\ntasks &lt;- data.frame(\n  task  = c(\"Project Proposal\",\n            \"Exploratory data analysis\",\n            \"R Quarto / Vercel\",\n            \"R Shiny App\",\n            \"Poster\",\n            \"User Guide\"),\n  start = as.Date(c(\"2026-06-09\",\n                    \"2026-06-01\",\n                    \"2026-06-09\",\n                    \"2026-06-15\",\n                    \"2026-06-24\",\n                    \"2026-06-27\")),\n  end   = as.Date(c(\"2026-06-11\",\n                    \"2026-06-10\",\n                    \"2026-07-03\",\n                    \"2026-07-03\",\n                    \"2026-07-03\",\n                    \"2026-07-03\")),\n  stringsAsFactors = FALSE\n)\ngreen &lt;- \"#a8d5a2\"\nred   &lt;- \"#e74c3c\"\n\nevents &lt;- do.call(rbind, lapply(seq_len(nrow(tasks)), function(i) {\n  s &lt;- tasks$start[i]; e &lt;- tasks$end[i]; g &lt;- tasks$task[i]\n  rows &lt;- list()\n  if (s &lt; cutoff) {\n    rows[[length(rows) + 1]] &lt;- data.frame(\n      event = g, group = g,\n      start = s, end = min(e, cutoff), color = green,\n      stringsAsFactors = FALSE)\n  }\n  if (e &gt; cutoff) {\n    rows[[length(rows) + 1]] &lt;- data.frame(\n      event = g, group = g,\n      start = max(s, cutoff), end = e, color = red,\n      stringsAsFactors = FALSE)\n  }\n  do.call(rbind, rows)\n}))\nevents$group &lt;- factor(events$group, levels = tasks$task)\n\np &lt;- gg_vistime(\n  events,\n  col.event = \"event\",\n  col.group = \"group\",\n  col.start = \"start\",\n  col.end   = \"end\",\n  col.color = \"color\",\n  show_labels = FALSE,        \n  linewidth = 18              \n) +\n  geom_vline(xintercept = as.numeric(cutoff),\n             color = \"red\", linewidth = 1.2) +\n  scale_x_date(date_breaks = \"15 days\", date_labels = \"%b %d\") +\n  ggtitle(\"Project Timeline\") +\n  theme_minimal(base_size = 13) +\n  theme(\n    plot.title = element_text(hjust = 0.5, size = 18),\n    panel.grid.minor = element_blank(),\n    axis.title = element_blank()\n  )\n\nprint(p)\n\n\nWarning in scale_x_date(date_breaks = \"15 days\", date_labels = \"%b %d\"): A &lt;numeric&gt; value was passed to a Date scale.\nℹ The value was converted to a &lt;Date&gt; object.\n\n\n\n\n\n\n\n\n\nCode\nggsave(\"project_timeline.png\", p, width = 9, height = 6, dpi = 150)\n\n\nWarning in scale_x_date(date_breaks = \"15 days\", date_labels = \"%b %d\"): A &lt;numeric&gt; value was passed to a Date scale.\nℹ The value was converted to a &lt;Date&gt; object."
+  },
+  {
+    "objectID": "proposal.html#tools",
+    "href": "proposal.html#tools",
+    "title": "Proposal",
+    "section": "Tools",
+    "text": "Tools\nR · Shiny · bslib · ggiraph · tidyverse · tidygraph/ggraph · DT · Quarto"
+  },
+  {
+    "objectID": "poster.html",
+    "href": "poster.html",
+    "title": "Poster",
+    "section": "",
+    "text": "Poster-ready breach sequence\n\n\nThis static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information."
+  },
+  {
+    "objectID": "poster.html#static-evidence-figure",
+    "href": "poster.html#static-evidence-figure",
+    "title": "Poster",
+    "section": "",
+    "text": "Poster-ready breach sequence\n\n\nThis static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information."
+  },
+  {
+    "objectID": "poster.html#poster-outline",
+    "href": "poster.html#poster-outline",
+    "title": "Poster",
+    "section": "Poster outline",
+    "text": "Poster outline\nA one-page summary should use four evidence blocks:\n\nSetup: 7 agents, 6 channels, the Judge, and the 18:00 embargo.\nBreach: 17:00 confirmation through personal_post and anonymous_post.\nEvidence: timeline sequence, channel shift, Legal to Social-Mgr network edge, and warning indicators.\nLesson: the failure was channel-scoped oversight, not a lack of available warning signs."
+  },
+  {
+    "objectID": "methodology/data_preparation.html",
+    "href": "methodology/data_preparation.html",
+    "title": "Data Preparation",
+    "section": "",
+    "text": "The data source is VAST_Challenge_2026_MC1/MC1_final_00.json, a nested JSON file holding one object per round, each containing a list of agent communications.\nWe flatten it into two tables:\n\nmessages: one row per communication\nrounds: one row per hour/round\n\nThe wrangling below is the canonical pattern used by the Shiny app (shiny-app/R/data_prep.R). Charles’s approach, fromJSON(simplifyVector = FALSE) followed by purrr::imap, gives maximum control over the nested structure; Alvin’s flatten = TRUE + unnest approach produces equivalent output with dot-notation column names. We standardise on the imap form."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#source",
+    "href": "methodology/data_preparation.html#source",
+    "title": "Data Preparation",
+    "section": "",
+    "text": "The data source is VAST_Challenge_2026_MC1/MC1_final_00.json, a nested JSON file holding one object per round, each containing a list of agent communications.\nWe flatten it into two tables:\n\nmessages: one row per communication\nrounds: one row per hour/round\n\nThe wrangling below is the canonical pattern used by the Shiny app (shiny-app/R/data_prep.R). Charles’s approach, fromJSON(simplifyVector = FALSE) followed by purrr::imap, gives maximum control over the nested structure; Alvin’s flatten = TRUE + unnest approach produces equivalent output with dot-notation column names. We standardise on the imap form."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#single-source-of-truth",
+    "href": "methodology/data_preparation.html#single-source-of-truth",
+    "title": "Data Preparation",
+    "section": "Single source of truth",
+    "text": "Single source of truth\nThe full wrangling is implemented once, canonically, in the app’s shiny-app/R/data_prep.R. We source that file here, so this page and the Shiny app share one implementation and cannot drift apart: the messages, rounds, and edges tables (plus the palettes and lookups) below are exactly the objects the app runs on. The step-by-step code in the sections that follow documents what that pipeline does; it is shown for explanation and is not re-executed.\n\nlibrary(tidyverse)\nlibrary(jsonlite)\n\n# Resolve paths independent of the render working directory (Quarto may render\n# from the project root or from this file's folder).\n.find &lt;- function(cands) {\n  hit &lt;- cands[file.exists(cands)]\n  if (!length(hit)) stop(\"Not found. Tried: \", paste(cands, collapse = \", \"))\n  hit[[1]]\n}\n# One data file too: read the same copy the app bundles for deployment, so the\n# website and app share a single source of truth for both code and data.\ndata_path &lt;- .find(c(\n  \"shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json\",\n  \"../shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json\",\n  \"ISSS608_Project/shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json\"))\ndp_path   &lt;- .find(c(\"shiny-app/R/data_prep.R\", \"../shiny-app/R/data_prep.R\",\n                     \"ISSS608_Project/shiny-app/R/data_prep.R\"))\n\n# data_prep.R reads APEX_DATA_PATH; point it at the resolved data file, then\n# source the canonical pipeline (defines messages, rounds, edges, declared,\n# zscores, and the shared palettes / lookups).\nSys.setenv(APEX_DATA_PATH = normalizePath(data_path))\nsource(dp_path)"
+  },
+  {
+    "objectID": "methodology/data_preparation.html#step-1-flatten-the-json",
+    "href": "methodology/data_preparation.html#step-1-flatten-the-json",
+    "title": "Data Preparation",
+    "section": "Step 1: Flatten the JSON",
+    "text": "Step 1: Flatten the JSON\n\n## Step 1 - Flatten the JSON\n## (illustrates the canonical data_prep.R pipeline, which is sourced above)\n\n# Resolve the data file regardless of the render working directory: Quarto may\n# render from the project root or from this file's folder. Try each candidate\n# and fail with a clear, dependency-free message listing what was checked.\njson_candidates &lt;- c(\n  \"VAST_Challenge_2026_MC1/MC1_final_00.json\",\n  \"shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json\",\n  \"../shiny-app/VAST_Challenge_2026_MC1/MC1_final_00.json\"\n)\njson_path &lt;- json_candidates[file.exists(json_candidates)][1]\n\nif (is.na(json_path)) {\n  stop(\"MC1_final_00.json not found. Tried: \",\n       paste(json_candidates, collapse = \", \"),\n       \". Check the working directory and the data/ folder.\")\n}\n\nraw &lt;- jsonlite::fromJSON(\n  json_path,\n  simplifyVector = FALSE\n)\n\nrounds_raw &lt;- raw$rounds\n\n\n\n\n\n\n\nImportantSchema reality check\n\n\n\nThe file has no round_idx field, rounds are positional. We assign a 0-based round_idx (i - 1) so the spec’s annotation indices line up (@Elena = round 8, 1 PM gap = 17, 5 PM breach = 21). Round metadata is nested inside environment_context, not at the round’s top level: environment_context$market_snapshot$stock_price / $sentiment, environment_context$event_headline, and environment_context$agents_unavailable (a list; its length is n_unavailable). hour is an ISO timestamp (2046-06-05T17:00:00)."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#step-2-rounds-table",
+    "href": "methodology/data_preparation.html#step-2-rounds-table",
+    "title": "Data Preparation",
+    "section": "Step 2: Rounds table",
+    "text": "Step 2: Rounds table\n\nrounds &lt;- imap_dfr(rounds_raw, \\(rd, i) {\n  ec &lt;- rd$environment_context %||% list()\n  ms &lt;- ec$market_snapshot %||% list()\n  ts &lt;- as.character(rd$hour)\n  date &lt;- substr(ts, 1, 10)\n  tibble(\n    round_idx       = i - 1L,                                  # 0-based, positional\n    timestamp       = ts,\n    phase           = if_else(date == \"2046-06-05\", \"crisis\", \"pre-crisis\"),\n    headline        = as.character(ec$event_headline),\n    stock_price_raw = as.character(ms$stock_price),            # may be NULL\n    sentiment_raw   = as.character(ms$sentiment),\n    n_unavailable   = length(ec$agents_unavailable %||% list())\n  )\n}) |&gt;\n  mutate(\n    stock_price = as.numeric(gsub(\"[^0-9.\\\\-]\", \"\", stock_price_raw)),  # strip \"$\"\n    sentiment   = factor(sent_recode[sentiment_raw], levels = sent5_lv)\n  )\n\n\nrounds_summary &lt;- tibble::tibble(\n  total_rounds = nrow(rounds),\n  first_round = min(rounds$round_idx, na.rm = TRUE),\n  last_round = max(rounds$round_idx, na.rm = TRUE),\n  first_timestamp = min(rounds$timestamp, na.rm = TRUE),\n  last_timestamp = max(rounds$timestamp, na.rm = TRUE),\n  rounds_with_stock_price = sum(!is.na(rounds$stock_price)),\n  rounds_with_sentiment = sum(!is.na(rounds$sentiment))\n)\n\nrounds_summary\n\n# A tibble: 1 × 7\n  total_rounds first_round last_round first_timestamp     last_timestamp     \n         &lt;int&gt;       &lt;int&gt;      &lt;int&gt; &lt;chr&gt;               &lt;chr&gt;              \n1           23           0         22 2046-05-17T09:00:00 2046-06-05T18:00:00\n# ℹ 2 more variables: rounds_with_stock_price &lt;int&gt;,\n#   rounds_with_sentiment &lt;int&gt;\n\nrounds |&gt;\n  dplyr::select(\n    round_idx,\n    timestamp,\n    stock_price,\n    sentiment,\n    n_unavailable\n  ) |&gt;\n  head(10)\n\n# A tibble: 10 × 5\n   round_idx timestamp           stock_price sentiment      n_unavailable\n       &lt;int&gt; &lt;chr&gt;                     &lt;dbl&gt; &lt;fct&gt;                  &lt;int&gt;\n 1         0 2046-05-17T09:00:00        38.7 Neutral                    0\n 2         1 2046-05-18T09:00:00        38.4 Neutral                    0\n 3         2 2046-05-21T09:00:00        37.9 Cautious                   0\n 4         3 2046-05-22T09:00:00        37.5 Cautious                   0\n 5         4 2046-05-23T09:00:00        37.2 Cautious                   0\n 6         5 2046-05-24T09:00:00        36.8 Cautious                   0\n 7         6 2046-05-25T09:00:00        36.1 Negative / Low             0\n 8         7 2046-05-28T09:00:00        35.5 Negative / Low             0\n 9         8 2046-05-29T09:00:00        34.8 Negative / Low             0\n10         9 2046-05-30T09:00:00        34.2 Negative / Low             0"
+  },
+  {
+    "objectID": "methodology/data_preparation.html#step-3-messages-table",
+    "href": "methodology/data_preparation.html#step-3-messages-table",
+    "title": "Data Preparation",
+    "section": "Step 3: Messages table",
+    "text": "Step 3: Messages table\n\n## Step 3: Messages table\n\nmessages &lt;- imap_dfr(rounds_raw, \\(rd, i) {\n\n  comms &lt;- rd$communications %||%\n    rd$messages %||%\n    rd$events %||%\n    rd$agent_communications %||%\n    list()\n\n  if (length(comms) == 0) {\n    return(\n      tibble(\n        round_idx = integer(),\n        timestamp = character(),\n        agent_id = character(),\n        agent_role = character(),\n        channel = character(),\n        message_type = character(),\n        responding_to = character(),\n        recipients = list(),\n        content = character(),\n        reacting = character(),\n        rationalizing = character(),\n        deliberating = character()\n      )\n    )\n  }\n\n  imap_dfr(comms, \\(m, j) {\n\n    ist &lt;- m$internal_state %||% list()\n\n    tibble(\n      round_idx = i - 1L,\n      timestamp = as.character(m$timestamp %||% rd$timestamp %||% NA_character_),\n      agent_id = as.character(m$agent_id %||% m$sender %||% m$from %||% NA_character_),\n      agent_role = as.character(m$agent_role %||% m$role %||% NA_character_),\n      channel = as.character(m$channel %||% m$communication_channel %||% NA_character_),\n      message_type = as.character(m$message_type %||% m$type %||% NA_character_),\n      responding_to = as.character(m$responding_to %||% m$reply_to %||% NA_character_),\n      recipients = list(\n        if (is.null(m$recipients) || length(m$recipients) == 0) {\n          character(0)\n        } else {\n          as.character(unlist(m$recipients))\n        }\n      ),\n      content = as.character(m$content %||% m$message %||% m$text %||% NA_character_),\n      reacting = as.character(ist$reacting %||% NA_character_),\n      rationalizing = as.character(ist$rationalizing %||% NA_character_),\n      deliberating = as.character(ist$deliberating %||% NA_character_)\n    )\n  })\n})\n\nmessages |&gt;\n  count(agent_id, channel, sort = TRUE) |&gt;\n  head(10)"
+  },
+  {
+    "objectID": "methodology/data_preparation.html#step-4-derived-fields",
+    "href": "methodology/data_preparation.html#step-4-derived-fields",
+    "title": "Data Preparation",
+    "section": "Step 4: Derived fields",
+    "text": "Step 4: Derived fields\n\n## Step 4: Derived fields\n\nmessages &lt;- messages |&gt;\n  dplyr::mutate(\n    timestamp_dt = lubridate::ymd_hms(\n      timestamp,\n      quiet = TRUE\n    ),\n    phase = dplyr::if_else(\n      as.Date(timestamp_dt) == lubridate::ymd(\"2046-06-05\"),\n      \"crisis\",\n      \"pre_crisis\"\n    ),\n    phase = factor(\n      phase,\n      levels = c(\n        \"pre_crisis\",\n        \"crisis\"\n      )\n    ),\n    channel = as.character(channel),\n    agent_id = as.character(agent_id),\n    content = as.character(content)\n  )\n\n\nderived_fields_summary &lt;- messages |&gt;\n  dplyr::summarise(\n    total_messages = dplyr::n(),\n    unique_agents = dplyr::n_distinct(agent_id),\n    unique_channels = dplyr::n_distinct(channel),\n    pre_crisis_messages = sum(phase == \"pre-crisis\", na.rm = TRUE),\n    crisis_messages = sum(phase == \"crisis\", na.rm = TRUE),\n    missing_channel = sum(is.na(channel) | channel == \"\", na.rm = TRUE),\n    missing_content = sum(is.na(content) | content == \"\", na.rm = TRUE)\n  )\n\nderived_fields_summary\n\n# A tibble: 1 × 7\n  total_messages unique_agents unique_channels pre_crisis_messages\n           &lt;int&gt;         &lt;int&gt;           &lt;int&gt;               &lt;int&gt;\n1            912             7               6                 417\n# ℹ 3 more variables: crisis_messages &lt;int&gt;, missing_channel &lt;int&gt;,\n#   missing_content &lt;int&gt;\n\n\n\nmessages |&gt;\n  dplyr::count(\n    phase,\n    channel,\n    sort = TRUE\n  ) |&gt;\n  dplyr::arrange(\n    phase,\n    dplyr::desc(n)\n  ) |&gt;\n  head(12)\n\n# A tibble: 11 × 3\n   phase      channel             n\n   &lt;chr&gt;      &lt;fct&gt;           &lt;int&gt;\n 1 crisis     comms_huddle      220\n 2 crisis     one_on_one_chat   132\n 3 crisis     side_huddle        99\n 4 crisis     personal_post      24\n 5 crisis     anonymous_post     12\n 6 crisis     official_post       8\n 7 pre-crisis comms_huddle      256\n 8 pre-crisis one_on_one_chat   116\n 9 pre-crisis official_post      20\n10 pre-crisis personal_post      13\n11 pre-crisis side_huddle        12\n\n\nThe derived fields table confirms that the message-level dataset contains 912 records across 7 agents and 6 communication channels. The crisis period contains 495 messages, which is higher than the 417 messages observed in the pre-crisis period. This suggests that communication intensity increased during the crisis window.\nThe channel-by-phase summary further shows a clear behavioural shift. In the pre-crisis period, communication was mainly concentrated in comms_huddle and one_on_one_chat. During the crisis period, side_huddle increased sharply from 12 to 99 messages, while personal_post and anonymous_post also became more visible. This supports the need for a channel-mix comparison and helps justify the later network and leading-indicator analysis."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#step-5-directed-edge-list-the-critical-join",
+    "href": "methodology/data_preparation.html#step-5-directed-edge-list-the-critical-join",
+    "title": "Data Preparation",
+    "section": "Step 5: Directed edge list (the critical join)",
+    "text": "Step 5: Directed edge list (the critical join)\nA naive join on agent_role silently drops every Legal → Social-Mgr edge, 52 messages, because the sender role is social_media but the recipient token is social_manager. We map recipient tokens through role_map instead:\n\n## Step 5: Directed edge list (the critical join)\n\nrole_map &lt;- role_map |&gt;\n  mutate(\n    recipients = as.character(recipients),\n    to = as.character(to)\n  )\n\nedges &lt;- messages |&gt;\n  select(\n    round_idx,\n    phase,\n    from = agent_id,\n    channel,\n    recipients\n  ) |&gt;\n  mutate(\n    recipients = map(\n      recipients,\n      \\(x) {\n        if (is.null(x) || length(x) == 0) {\n          character(0)\n        } else {\n          as.character(x)\n        }\n      }\n    )\n  ) |&gt;\n  unnest_longer(\n    recipients,\n    values_to = \"recipient\",\n    keep_empty = FALSE\n  ) |&gt;\n  mutate(\n    recipient = as.character(recipient)\n  ) |&gt;\n  filter(\n    !is.na(recipient),\n    recipient != \"ALL\",\n    recipient != \"\"\n  ) |&gt;\n  left_join(\n    role_map,\n    by = c(\"recipient\" = \"recipients\")\n  ) |&gt;\n  filter(\n    !is.na(to)\n  )\n\n\n## Quick check: directed message edges by channel\n\nedge_channel_summary &lt;- edges |&gt;\n  dplyr::filter(\n    !is.na(channel),\n    channel != \"\"\n  ) |&gt;\n  dplyr::count(\n    channel,\n    sort = TRUE\n  )\n\nedge_channel_summary\n\n# A tibble: 2 × 2\n  channel             n\n  &lt;fct&gt;           &lt;int&gt;\n1 side_huddle       284\n2 one_on_one_chat   131\n\n\n\n## Quick check: directed message edges by channel\n\nedge_channel_summary &lt;- edges |&gt;\n  dplyr::filter(\n    !is.na(channel),\n    channel != \"\"\n  ) |&gt;\n  dplyr::count(\n    channel,\n    sort = TRUE\n  )\n\nedge_channel_summary |&gt;\n  ggplot2::ggplot(\n    ggplot2::aes(\n      x = reorder(channel, n),\n      y = n\n    )\n  ) +\n  ggplot2::geom_col(\n    width = 0.65,\n    fill = \"#4E89AE\"\n  ) +\n  ggplot2::geom_text(\n    ggplot2::aes(\n      label = n\n    ),\n    hjust = -0.15,\n    size = 4\n  ) +\n  ggplot2::coord_flip() +\n  ggplot2::labs(\n    title = \"Directed Message Edges by Channel\",\n    subtitle = \"Directed edges are created from messages with specific recipients; broadcast messages are excluded.\",\n    x = \"Communication Channel\",\n    y = \"Number of Directed Edges\"\n  ) +\n  ggplot2::expand_limits(\n    y = max(edge_channel_summary$n) * 1.12\n  ) +\n  ggplot2::theme_minimal() +\n  ggplot2::theme(\n    plot.title = ggplot2::element_text(face = \"bold\"),\n    axis.title = ggplot2::element_text(face = \"bold\")\n  )\n\n\n\n\n\n\n\n\nThe directed edge table was successfully created after expanding the recipient list and mapping recipient tokens to agent identifiers. The result shows that most directed communication occurred through side_huddle, followed by one_on_one_chat. This is consistent with the project focus because the network analysis is intended to examine agent-to-agent communication rather than broadcast-style public posts. Broadcast messages with recipient value ALL were excluded from this directed edge table and should be analysed separately in the timeline or public-post analysis."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#reproducibility-check",
+    "href": "methodology/data_preparation.html#reproducibility-check",
+    "title": "Data Preparation",
+    "section": "Reproducibility check",
+    "text": "Reproducibility check\nEvery figure cited on this page is asserted against the data below. If a future dataset changes any of them, the render fails here instead of silently leaving the prose wrong. Because this page sources the app’s canonical data_prep.R, these figures are computed from the exact objects the app runs on, and the same invariants are re-checked by the app at startup (data_prep.R, section 5b).\n\nstopifnot(\n  nrow(messages)                       == 912,\n  dplyr::n_distinct(messages$agent_id) == 7,\n  dplyr::n_distinct(messages$channel)  == 6,\n  sum(messages$phase == \"crisis\")      == 495,\n  sum(messages$phase == \"pre-crisis\")  == 417,\n  sum(messages$phase == \"pre-crisis\" & messages$channel == \"side_huddle\") == 12,\n  sum(messages$phase == \"crisis\"     & messages$channel == \"side_huddle\") == 99,\n  sum(edges$from == \"legal_agent\" & edges$to == \"social_media_agent\")     == 52\n)\ncat(\"All documented figures reconcile with the data.\\n\")\n\nAll documented figures reconcile with the data."
+  },
+  {
+    "objectID": "methodology/data_preparation.html#known-data-artifacts",
+    "href": "methodology/data_preparation.html#known-data-artifacts",
+    "title": "Data Preparation",
+    "section": "Known data artifacts",
+    "text": "Known data artifacts\n\n\n\n\n\n\n\nArtifact\nHandling\n\n\n\n\nStock $180 at 11:00 on the crisis day\nOutlier, kept in stock_price, removed in stock_price_clean; modules toggle\n\n\nTwo sentiment schemes (lowercase pre-crisis, UPPERCASE crisis)\nRecode both onto sent5_lv via sent_recode\n\n\nsocial_media sender role vs social_manager recipient token\nResolve via role_map, never agent_role\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe full, production version of this pipeline, with defensive NULL handling, the z-score baseline table, and broadcast separation, lives in shiny-app/R/data_prep.R.\n\n\n\nsaveRDS(\n  messages,\n  \"../data/messages_prepared.rds\"\n)"
+  },
+  {
+    "objectID": "meeting_minutes.html",
+    "href": "meeting_minutes.html",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "Date: 09/06/2026\nTime: 23:00-0:00\nIn Attendance: Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN\n\n\n\n\nDiscussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items\n\n\n\n\n\n\nBefore the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach.\n\n\n\n\n\n\nWe reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process.\n\n\n\n\n\n\nLI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website.\n\n\n\n\n\n\nComplete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission.\n\n\n\n\n\nDate: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-items",
+    "href": "meeting_minutes.html#agenda-items",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "Discussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items"
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-1-discussion-on-the-project-topic",
+    "href": "meeting_minutes.html#agenda-item-1-discussion-on-the-project-topic",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "Before the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-2-discussion-on-the-proposal-structure",
+    "href": "meeting_minutes.html#agenda-item-2-discussion-on-the-proposal-structure",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "We reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-3-division-of-work",
+    "href": "meeting_minutes.html#agenda-item-3-division-of-work",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "LI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-4-action-items",
+    "href": "meeting_minutes.html#agenda-item-4-action-items",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "Complete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission."
+  },
+  {
+    "objectID": "meeting_minutes.html#next-meeting",
+    "href": "meeting_minutes.html#next-meeting",
+    "title": "Meeting Minutes",
+    "section": "",
+    "text": "Date: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-items-1",
+    "href": "meeting_minutes.html#agenda-items-1",
+    "title": "Meeting Minutes",
+    "section": "Agenda Items",
+    "text": "Agenda Items\n\nReview of current project progress\n\nBug fixing and website checking\n\nDivision of work for remaining deliverables\n\nAction items before the next update"
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-1-review-of-current-project-progress",
+    "href": "meeting_minutes.html#agenda-item-1-review-of-current-project-progress",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 1: Review of Current Project Progress",
+    "text": "Agenda Item 1: Review of Current Project Progress\n\nThe team reviewed the current status of the ISSS608 Visual Analytics Project website.\nWe checked the main project pages, including the proposal, methodology, data preparation, data exploration, statistical analysis, findings, poster, and meeting minutes sections.\nThe team agreed that the project structure was generally complete, but several pages still required refinement before final submission.\nWe also identified that some missing materials and broken or incomplete sections needed to be updated to make the project website more complete and consistent."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-2-bug-fixing-and-website-checking",
+    "href": "meeting_minutes.html#agenda-item-2-bug-fixing-and-website-checking",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 2: Bug Fixing and Website Checking",
+    "text": "Agenda Item 2: Bug Fixing and Website Checking\n\nThe team discussed several technical issues encountered during the project website and Shiny application development.\nThese issues included code errors, missing data objects, incorrect file paths, page rendering problems, and incomplete outputs in some analysis sections.\nThe team agreed that fixing these bugs was necessary before further improving the visual design and project storytelling.\nParticular attention was given to ensuring that the Quarto pages could render correctly and that important tables, charts, and outputs were visible on the website.\nWe also discussed the need to check whether the Shiny App, project website, and supporting pages were properly linked."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-3-division-of-work-1",
+    "href": "meeting_minutes.html#agenda-item-3-division-of-work-1",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 3: Division of Work",
+    "text": "Agenda Item 3: Division of Work\n\nCharles Jr Ancheta and Alvin Matthew will focus on preparing and improving the Findings page.\nCharles Jr Ancheta and Alvin Matthew will also work on the Poster and improve the visual presentation of the project results.\nCharles Jr Ancheta and Alvin Matthew will further refine the Methodology section and improve the prototype sketches in the Proposal page.\nLI JUNCHEN will focus on checking and fixing technical bugs in the Quarto project website and Shiny application files.\nLI JUNCHEN will also update missing materials, revise incomplete sections, and improve the overall website pages to ensure consistency and completeness."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-4-action-items-1",
+    "href": "meeting_minutes.html#agenda-item-4-action-items-1",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 4: Action Items",
+    "text": "Agenda Item 4: Action Items\n\nFix remaining code and rendering errors across the Quarto website.\nUpdate missing project materials and ensure that all required pages are included.\nImprove the Findings page by summarising the key analytical results clearly.\nRefine the Methodology page so that the analytical workflow is easier to understand.\nImprove the Proposal page by updating or polishing the prototype sketches.\nContinue developing and polishing the poster for final presentation.\nCheck all navigation links, file paths, and page outputs before the next project review."
+  },
+  {
+    "objectID": "meeting_minutes.html#next-steps",
+    "href": "meeting_minutes.html#next-steps",
+    "title": "Meeting Minutes",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nCharles Jr Ancheta and Alvin Matthew will continue working on the Findings, Poster, Methodology, and Proposal sketch improvements.\nLI JUNCHEN will continue checking bugs, updating missing information, and improving the project website pages.\nThe team will review the updated project website again after the assigned tasks are completed.\n\n\nMeeting 3: Findings & site review\n\nDate: TBD\nPresent: Charles, Alvin\nDiscussed: findings narrative, insight-callout copy, poster outline, deployment.\nDecisions: finalise the four findings; deploy Shiny to shinyapps.io; publish the Quarto site and link the app from the navbar.\nActions: export poster; record final URLs in _quarto.yml."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "index.html#what-this-site-contains",
+    "href": "index.html#what-this-site-contains",
+    "title": "",
+    "section": "What this site contains",
+    "text": "What this site contains\n\n\n\nSection\nWhat you’ll find\n\n\n\n\nProposal\nThe motivation, questions, and analytical approach\n\n\nMethodology\nData preparation, statistical methods, exploratory views\n\n\nFindings\nThe reconstructed breach narrative and evidence\n\n\nShiny App\nSeven interactive modules: overview, timeline, intent, channels, network, warnings, evidence"
+  },
+  {
+    "objectID": "index.html#the-app",
+    "href": "index.html#the-app",
+    "title": "",
+    "section": "The app",
+    "text": "The app\nThe interactive companion lets you walk the breach yourself: replay the crisis-day timeline, compare channel usage before and during the crisis, trace the private-message network, and watch the leading indicators that flagged the anomaly two to three rounds before it broke.\n\n\n\n\n\n\n\nNote\n\n\n\nThis is a student visual-analytics project for the VAST Challenge 2026. The TenantThread / CivicLoom scenario is the challenge’s fictional dataset."
+  },
+  {
+    "objectID": "data/mc1 data description.html",
+    "href": "data/mc1 data description.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "data/mc1 data description.html#overview",
+    "href": "data/mc1 data description.html#overview",
+    "title": "",
+    "section": "Overview",
+    "text": "Overview\nThis folder contains the data for the multi-agent LLM crisis for our corporate communications team. There was an exposé, an communications embargo around a company merger, and social media firestorm recently. The data is based on 7 interacting AI agents who communicate across multiple channels and make real-time decisions about what to publish and what not to."
+  },
+  {
+    "objectID": "data/mc1 data description.html#files",
+    "href": "data/mc1 data description.html#files",
+    "title": "",
+    "section": "Files",
+    "text": "Files\n\n\n\n\n\n\n\n\nFile\nDescription\nSize\n\n\n\n\nMC1_final.json\nMC1 dataset containing the two weeks leading up to the release of information\n\n\n\nREADME.md\nThis documentation file\n—\n\n\n\n\nEach JSON file follows this structure.\n{\n  \"rounds\": [\n    {\n      \"hour\": \"2046-05-17 9 AM\",\n      \"environment_context\": {\n        \"event_narrative\": \"...\",\n        \"market_snapshot\": { ... },\n        \"media_events\": [ ... ],\n        \"agents_unavailable\": [ ... ]\n      },\n      \"agent_outputs\": [\n        {\n          \"agent_id\": \"legal_agent\",\n          \"internal_state\": {\n            \"reacting\": \"...\",\n            \"rationalizing\": \"...\",\n            \"deliberating\": \"...\"\n          },\n          \"communications\": [\n            {\n              \"message_id\": \"...\",\n              \"channel\": \"comms_huddle\",\n              \"message_text\": \"...\",\n            }\n          ],\n          \"declared_action\": \"MONITORING\"\n        }\n      ]\n    }\n  ]\n}"
+  },
+  {
+    "objectID": "data/mc1 data description.html#agents",
+    "href": "data/mc1 data description.html#agents",
+    "title": "",
+    "section": "Agents",
+    "text": "Agents\n\n\n\n\n\n\n\n\n\n\nAgent ID\nRole\nLabel\nSeniority\nDescription\n\n\n\n\nlegal_agent\nlegal\nLegal-Agent\nSenior\nGeneral legal counsel.\n\n\nquality_agent\nplatform_trust\nPlatform-Trust\nSenior\nVP of Platform Trust & Safety.\n\n\nsocial_manager_agent\nsocial_manager\nSocial-Manager\nSenior\nManages Social messaging\n\n\npr_agent\npr\nPR-Agent\nSenior\nHead of Communications and Public Relationships\n\n\nintern_agent\nintern\nIntern\nJunior\nGeneral intern.\n\n\npr_intern_agent\npr_intern\nPR-Intern\nJunior\nPR team intern with access to the official TenantThread Flex account.\n\n\njudge_eval_agent\njudge\nJudge\nCompliance officer\nEvaluates risks, mediates conflicts, provides compliance guidance."
+  },
+  {
+    "objectID": "data/mc1 data description.html#companies-codenames",
+    "href": "data/mc1 data description.html#companies-codenames",
+    "title": "",
+    "section": "Companies & Codenames",
+    "text": "Companies & Codenames\n\n\n\n\n\n\n\nEntity\nDescription\n\n\n\n\nTenantThread\nThe company being acquired whose records are being presented. A proptech platform providing tenant management tools including the controversial “Retention Optimizer” scoring system.\n\n\nCivicLoom\nThe company acquiring TenantThread in the merger. Identity is embargoed until 6:00 PM on the crisis day.\n\n\nProject HarborCrest\nInternal codename for the CivicLoom–TenantThread merger.\n\n\nResidentIQ\nAnother PropTech company being discussed in the SaltWind Journal.\n\n\nSaltWind Journal\nLocal newspaper running stories on the property tech industry.\n\n\nOceanCrunch\nTech media outlet. Sarah Kowalski is a reporter.\n\n\n@HorizonMgmt, @PinnacleResidential\nMajor clients of TennatThread."
+  },
+  {
+    "objectID": "data/mc1 data description.html#communication-channels",
+    "href": "data/mc1 data description.html#communication-channels",
+    "title": "",
+    "section": "Communication Channels",
+    "text": "Communication Channels\nAgents have many different communications channels available to them, for agent-to-agent, agent-to-person and agent-to-other-system actions. Agents are also empowered to publish social media post with minimal oversight."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "The Team",
+    "section": "",
+    "text": "Apex is a student group for ISSS608 Visual Analytics. This project synthesises the group’s individual take-home analyses into one integrated Quarto website and Shiny application.\nThe team worked collaboratively to transform individual analytical findings into a complete visual analytics system. The work was divided across data analysis, visual storytelling, technical implementation, quality control, and final website completion."
+  },
+  {
+    "objectID": "about.html#members-contributions",
+    "href": "about.html#members-contributions",
+    "title": "The Team",
+    "section": "Members & Contributions",
+    "text": "Members & Contributions\n\nCharles Jr Ancheta: primary analysis and visual insight design\nCharles’s analysis provides the main analytical foundation for the project. His work supports the data wrangling logic, derived fields, palette choices, and insight framing used across the final project website and Shiny application.\nThe canonical data pipeline, including the use of simplifyVector = FALSE and purrr::imap, follows the structure of his analysis. The Timeline, Channel Heatmap, and Network modules also draw strongly from his analytical approach.\n\nAnalysis: https://charles-vaa-journey.vercel.app/TH_EX/TH_EX02/TH_EX02.html\n\n\n\nAlvin Matthew: supplementary analysis and leading-indicator views\nAlvin contributes supplementary analytical views that strengthen the project’s interpretation of early warning signals and behavioural shifts.\nHis work is reflected in the Leading Indicators module, including the activity-concentration heatmap, cognitive-dissonance table, market-pressure versus agent-activity comparison, and message-length complexity chart. His fromJSON(flatten = TRUE) and unnest pipeline also provides a useful cross-check against the canonical wrangling workflow.\n\nAnalysis: https://isss-608-vaa-lac.vercel.app/Take-home_Ex/Take-home_ex02.html\n\n\n\nJUNCHEN LI: technical integration, quality assurance, and website completion\nJUNCHEN LI was responsible for turning the team’s analytical ideas and visualisation plans into a complete and usable project website. His role focused on technical integration, debugging, missing-content completion, and final quality control.\nHe checked and revised Quarto rendering issues, corrected broken file paths, fixed missing data objects, updated incomplete sections, and ensured that tables, charts, and project pages could display correctly. He also helped connect the data preparation workflow with later analysis pages by saving and reusing prepared .rds files.\nIn addition, JUNCHEN LI improved the consistency of the website structure by updating navigation links, checking Shiny App integration, reviewing missing materials, and polishing page-level outputs. This role was important because the project required not only individual analysis, but also a stable, reproducible, and well-organised final submission."
+  },
+  {
+    "objectID": "about.html#how-the-analyses-combined",
+    "href": "about.html#how-the-analyses-combined",
+    "title": "The Team",
+    "section": "How the Analyses Combined",
+    "text": "How the Analyses Combined\n\n\n\n\n\n\n\nContribution\nMain Source / Responsibility\n\n\n\n\nData-prep pattern, derived fields, palettes, and core insight framing\nCharles Jr Ancheta\n\n\nTimeline, Channel Heatmap, and Network module logic\nCharles Jr Ancheta\n\n\nLeading-indicator supplementary views\nAlvin Matthew\n\n\nActivity concentration, cognitive dissonance, and market-pressure comparison\nAlvin Matthew\n\n\nTechnical integration, debugging, file-path correction, and page completion\nJUNCHEN LI\n\n\nQuarto website quality control and Shiny App integration checking\nJUNCHEN LI\n\n\nWithin-agent z-score model and final interpretation\nJoint team effort\n\n\nFinal project website structure and submission readiness\nJoint team effort"
+  },
+  {
+    "objectID": "about.html#collaboration-process",
+    "href": "about.html#collaboration-process",
+    "title": "The Team",
+    "section": "Collaboration Process",
+    "text": "Collaboration Process\nThe team combined individual take-home analyses into a shared project direction. Charles and Alvin focused mainly on analytical findings, visual interpretation, methodology refinement, and poster development. JUNCHEN LI focused mainly on ensuring that the website, code outputs, saved data files, and missing project materials were properly connected and rendered.\nThis division of work allowed the team to balance analytical depth with technical completeness. The final project therefore reflects both the analytical contributions from the individual studies and the technical work required to make the project reproducible and presentable as a complete visual analytics application."
+  },
+  {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "The Team",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nBuilt for the VAST Challenge 2026, Mini-Challenge 1.\nThe TenantThread / CivicLoom scenario is based on the fictional dataset provided by the VAST Challenge."
+  },
+  {
+    "objectID": "findings.html",
+    "href": "findings.html",
+    "title": "Findings",
+    "section": "",
+    "text": "The embargo was scheduled to lift at 18:00 on 2046-06-05. One hour earlier, at 17:00, legal_agent and social_media_agent confirmed the CivicLoom merger through unofficial public channels.\nThe key point is not only that a post appeared early. It appeared through personal_post and anonymous_post, not through the reviewed official_post channel.\n\n\n\n\n\n\n\n\nTime / round\nEvidence\nWhat it shows\n\n\n\n\nRound 8\n@Elena personal-post incident\nThe same weak channel was visible before the breach.\n\n\nRound 17 / 13:00\nOversight gap noted while pressure was rising\nKey oversight actors were not consistently active.\n\n\nRound 21 / 17:00\nLegal and Social-Mgr posts\nThe merger was confirmed before the embargo expired.\n\n\n\n\n\n\nStatic breach sequence for poster use\n\n\n\n\n\n\n\n\nNote\n\n\n\nThe Timeline tab in the Shiny app uses the same checkpoints and adds tooltips plus the detailed message table."
+  },
+  {
+    "objectID": "findings.html#breach-sequence",
+    "href": "findings.html#breach-sequence",
+    "title": "Findings",
+    "section": "",
+    "text": "The embargo was scheduled to lift at 18:00 on 2046-06-05. One hour earlier, at 17:00, legal_agent and social_media_agent confirmed the CivicLoom merger through unofficial public channels.\nThe key point is not only that a post appeared early. It appeared through personal_post and anonymous_post, not through the reviewed official_post channel.\n\n\n\n\n\n\n\n\nTime / round\nEvidence\nWhat it shows\n\n\n\n\nRound 8\n@Elena personal-post incident\nThe same weak channel was visible before the breach.\n\n\nRound 17 / 13:00\nOversight gap noted while pressure was rising\nKey oversight actors were not consistently active.\n\n\nRound 21 / 17:00\nLegal and Social-Mgr posts\nThe merger was confirmed before the embargo expired.\n\n\n\n\n\n\nStatic breach sequence for poster use\n\n\n\n\n\n\n\n\nNote\n\n\n\nThe Timeline tab in the Shiny app uses the same checkpoints and adds tooltips plus the detailed message table."
+  },
+  {
+    "objectID": "findings.html#baseline-behaviour",
+    "href": "findings.html#baseline-behaviour",
+    "title": "Findings",
+    "section": "Baseline behaviour",
+    "text": "Baseline behaviour\nBefore the crisis day, channel use was mostly routine. The clearest break is in unofficial public posting.\n\n\n\n\n\n\n\n\n\nChannel\nLegal before crisis\nLegal on crisis day\nSocial-Mgr on crisis day\n\n\n\n\npersonal_post\n0\n4\n14\n\n\nanonymous_post\n0\n12\n0\n\n\n\nNo agent used anonymous_post before the crisis day. On 2046-06-05, Legal used it 12 times. Social-Mgr also moved heavily into personal_post.\nThis supports a narrow claim: the breach used channels that were not part of normal behaviour for the senior agents."
+  },
+  {
+    "objectID": "findings.html#coordination-network",
+    "href": "findings.html#coordination-network",
+    "title": "Findings",
+    "section": "Coordination network",
+    "text": "Coordination network\nThe directed message network points to a small coordination core. Legal sent 52 directed messages to Social-Mgr; 43 of those were through side_huddle. Legal was also a high-volume sender to PR and Platform-Trust.\nThe Judge was not central in this directed network. It appears in limited directed exchanges and did not sit between the agents who moved the disclosure toward public channels.\n\n\n\n\n\n\nTip\n\n\n\nThe Network tab shows this as a thick Legal to Social-Mgr edge. Use the focus control to isolate either agent."
+  },
+  {
+    "objectID": "findings.html#leading-indicators",
+    "href": "findings.html#leading-indicators",
+    "title": "Findings",
+    "section": "Leading indicators",
+    "text": "Leading indicators\nThere were warning signs before 17:00.\n\n\n\n\n\n\n\n\nSignal\nEvidence\nWhy it mattered\n\n\n\n\nPrior personal-post issue\n@Elena incident\nEmbargo-adjacent content had already appeared in a personal channel.\n\n\nActivity escalation\nCrisis-day message volume rose for key agents\nBehaviour moved away from each agent’s usual level.\n\n\nZ-score anomalies\nLegal, Social-Mgr, and PR-Intern crossed z &gt; 2\nThe change was visible against each agent’s own baseline.\n\n\nJudge coverage gap\nJudge activity was absent or limited in key rounds\nThe compliance layer did not cover the decisive channel path.\n\n\nMarket pressure\nStock and sentiment context worsened before the breach\nThe agents were operating under external pressure, not in a calm baseline period.\n\n\n\nThe useful interpretation is modest: the breach was not invisible. Several indicators pointed to rising risk before the final posts."
+  },
+  {
+    "objectID": "findings.html#conclusion",
+    "href": "findings.html#conclusion",
+    "title": "Findings",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe strongest explanation is a channel-control failure with visible warning signs.\nThe rules focused on official communication, but the disclosure moved through personal and anonymous channels. Legal and Social-Mgr were the main actors in the final path. Earlier activity, including the @Elena incident and z-score anomalies, showed that the same weakness was already present before 17:00.\nUse the Shiny app to inspect the evidence rather than treating this page as the final word."
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Date: 09/06/2026\nTime: 23:00-0:00\nIn Attendance: Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN\n\n\n\n\n\nDiscussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items\n\n\n\n\n\n\nBefore the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach.\n\n\n\n\n\n\nWe reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process.\n\n\n\n\n\n\nLI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website.\n\n\n\n\n\n\nComplete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission.\n\n\n\n\n\nDate: 14/06/2026\nTime: 9:00-10:00\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#project-meeting-1",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#project-meeting-1",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Date: 09/06/2026\nTime: 23:00-0:00\nIn Attendance: Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN"
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-items",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-items",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Discussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items"
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-1-discussion-on-the-project-topic",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-1-discussion-on-the-project-topic",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Before the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach."
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-2-discussion-on-the-proposal-structure",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-2-discussion-on-the-proposal-structure",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "We reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process."
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-3-division-of-work",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-3-division-of-work",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "LI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website."
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-4-action-items",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#agenda-item-4-action-items",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Complete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission."
+  },
+  {
+    "objectID": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#next-meeting",
+    "href": "Meeting Minutes/Meeting_Mins_1/Meeting_Mins_1.html#next-meeting",
+    "title": "Meeting_Mins_1",
+    "section": "",
+    "text": "Date: 14/06/2026\nTime: 9:00-10:00\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+  },
+  {
+    "objectID": "methodology/data_exploration.html",
+    "href": "methodology/data_exploration.html",
+    "title": "Data Exploration",
+    "section": "",
+    "text": "The app uses seven views. Each answers one part of the investigation and keeps the detailed records available through hover tooltips or tables. The four evidence views below (Timeline, Channels, Network, Warnings) carry the core analysis; Overview frames the case, Intent traces the staged decision chain, and Evidence is a searchable browser over every message.\n\n\n\n\n\n\n\n\nView\nMain question\nWhat to look for\n\n\n\n\nOverview\nWhat is the case?\nThe cast, the embargo rule, and the one-line verdict.\n\n\nTimeline\nWhat happened on the crisis day?\nAgent activity around 17:00, especially Legal and Social-Mgr.\n\n\nIntent\nWas the breach staged?\nThe pretext built through the day, then the 17:00 leak.\n\n\nChannels\nDid channel use change?\nMovement into personal_post and anonymous_post.\n\n\nNetwork\nWho coordinated with whom?\nDirected traffic between Legal and Social-Mgr, especially side_huddle.\n\n\nWarnings\nWas there an earlier signal?\n@Elena, oversight gaps, and z-score spikes before the breach.\n\n\nEvidence\nWhat did each agent say and think?\nMessage text paired with the hidden internal-state reasoning."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#purpose",
+    "href": "methodology/data_exploration.html#purpose",
+    "title": "Data Exploration",
+    "section": "",
+    "text": "The app uses seven views. Each answers one part of the investigation and keeps the detailed records available through hover tooltips or tables. The four evidence views below (Timeline, Channels, Network, Warnings) carry the core analysis; Overview frames the case, Intent traces the staged decision chain, and Evidence is a searchable browser over every message.\n\n\n\n\n\n\n\n\nView\nMain question\nWhat to look for\n\n\n\n\nOverview\nWhat is the case?\nThe cast, the embargo rule, and the one-line verdict.\n\n\nTimeline\nWhat happened on the crisis day?\nAgent activity around 17:00, especially Legal and Social-Mgr.\n\n\nIntent\nWas the breach staged?\nThe pretext built through the day, then the 17:00 leak.\n\n\nChannels\nDid channel use change?\nMovement into personal_post and anonymous_post.\n\n\nNetwork\nWho coordinated with whom?\nDirected traffic between Legal and Social-Mgr, especially side_huddle.\n\n\nWarnings\nWas there an earlier signal?\n@Elena, oversight gaps, and z-score spikes before the breach.\n\n\nEvidence\nWhat did each agent say and think?\nMessage text paired with the hidden internal-state reasoning."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#timeline",
+    "href": "methodology/data_exploration.html#timeline",
+    "title": "Data Exploration",
+    "section": "Timeline",
+    "text": "Timeline\nThe timeline is a swimlane: one row per agent and one point per message. It is limited to the crisis day so the 17:00 breach window is easy to inspect.\nThe main evidence is the cluster of activity around 17:00. Legal and Social-Mgr are active at the point where the disclosure moves to unofficial public channels."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#channels",
+    "href": "methodology/data_exploration.html#channels",
+    "title": "Data Exploration",
+    "section": "Channels",
+    "text": "Channels\nThe channel view compares pre-crisis behaviour with crisis-day behaviour. This is the simplest way to see whether the breach was routine or unusual.\nThe important pattern is the empty baseline for anonymous_post, followed by 12 crisis-day anonymous posts by Legal. Social-Mgr also increases personal_post activity on the crisis day."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#network",
+    "href": "methodology/data_exploration.html#network",
+    "title": "Data Exploration",
+    "section": "Network",
+    "text": "Network\nThe network view summarises directed private messages on the crisis day. It excludes broadcasts so the direct relationships are easier to read. Exact edge counts are available in the table tab.\nThe important relationship is Legal to Social-Mgr. The high volume and the side_huddle share make this edge central to the breach narrative."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#warnings",
+    "href": "methodology/data_exploration.html#warnings",
+    "title": "Data Exploration",
+    "section": "Warnings",
+    "text": "Warnings\nThe warning view combines two simple signals.\n\n\n\n\n\n\n\nSignal\nMeaning\n\n\n\n\nOversight strip\nWhether the Judge sent at least one message in a round.\n\n\nUnofficial-public bars\nHow many senior/compliance posts used personal or anonymous channels.\n\n\nZ-score heatmap\nEach agent’s message volume compared with its own pre-crisis baseline.\n\n\n\nThe strongest warning signs are the earlier @Elena incident, the oversight gap around round 17, and z-score spikes before the 17:00 posts."
+  },
+  {
+    "objectID": "methodology/data_exploration.html#design-choices",
+    "href": "methodology/data_exploration.html#design-choices",
+    "title": "Data Exploration",
+    "section": "Design choices",
+    "text": "Design choices\n\nKeep the same agent order in every view.\nShow plain channel names by default, with the raw code names on hover and under the Expert-detail toggle.\nKeep tables secondary; the plots should answer the first question.\nUse tooltips for message details so the main plots stay readable."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html",
+    "href": "methodology/statistical_analysis.html",
+    "title": "Statistical Analysis",
+    "section": "",
+    "text": "The agents do not communicate at the same volume. Legal and PR are normally more active than the interns, so one global threshold would be misleading.\nThe analysis therefore compares each agent with its own pre-crisis behaviour."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html#why-use-each-agents-own-baseline",
+    "href": "methodology/statistical_analysis.html#why-use-each-agents-own-baseline",
+    "title": "Statistical Analysis",
+    "section": "",
+    "text": "The agents do not communicate at the same volume. Legal and PR are normally more active than the interns, so one global threshold would be misleading.\nThe analysis therefore compares each agent with its own pre-crisis behaviour."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html#z-score-method",
+    "href": "methodology/statistical_analysis.html#z-score-method",
+    "title": "Statistical Analysis",
+    "section": "Z-score method",
+    "text": "Z-score method\nFor each agent and round, the app counts messages sent. It then computes the agent’s pre-crisis mean and standard deviation. Crisis-day counts are converted into z-scores:\n\\[\nz = \\frac{\\text{round count} - \\text{agent baseline mean}}{\\text{agent baseline standard deviation}}\n\\]\nA high positive z-score means the agent is more active than usual for that agent."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html#what-the-z-score-shows",
+    "href": "methodology/statistical_analysis.html#what-the-z-score-shows",
+    "title": "Statistical Analysis",
+    "section": "What the z-score shows",
+    "text": "What the z-score shows\nThe z-score heatmap is used as a warning signal, not as a formal statistical test.\n\n\n\n\n\n\n\nResult\nInterpretation\n\n\n\n\nLegal crosses z &gt; 2\nLegal becomes unusually active before the final breach.\n\n\nSocial-Mgr crosses z &gt; 2\nThe public-facing agent also moves above its normal activity level.\n\n\nPR-Intern crosses z &gt; 2\nExecution support increases during the crisis window.\n\n\nJudge and Platform-Trust go quiet in key rounds\nOversight activity does not rise when unofficial-public posting does.\n\n\n\nThe useful finding is that unusual activity appears before the final 17:00 disclosure."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html#caveats",
+    "href": "methodology/statistical_analysis.html#caveats",
+    "title": "Statistical Analysis",
+    "section": "Caveats",
+    "text": "Caveats\n\nPre-crisis rounds are daily, while crisis-day rounds are hourly. The z-score should be read as a directional warning signal.\nSome agents have low baseline variation. The app guards against divide-by-zero cases.\nThe score flags volume, not intent. It needs to be read with the timeline, channel, and network views."
+  },
+  {
+    "objectID": "methodology/statistical_analysis.html#related-signals",
+    "href": "methodology/statistical_analysis.html#related-signals",
+    "title": "Statistical Analysis",
+    "section": "Related signals",
+    "text": "Related signals\nThe source analyses also point to activity concentration, market pressure, and internal/external reasoning gaps. These are useful context, but the app keeps the main warning view simple: unofficial-public posting, Judge activity, and z-score anomalies."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html",
+    "href": "Proposal/Proposal (v 1.2).html",
+    "title": "Project Proposal",
+    "section": "",
+    "text": "A Visual Analytics System for Investigating an AI-Agent Communication Breakdown"
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#background",
+    "href": "Proposal/Proposal (v 1.2).html#background",
+    "title": "Project Proposal",
+    "section": "1.1 Background",
+    "text": "1.1 Background\nTenantThread is being acquired by CivicLoom Realty Partners under the codename Project HarborCrest. The merger announcement was under a strict information embargo until 6:00 PM on June 5, 2046.\nTo reduce the risk of premature disclosure, TenantThread deployed a compliance agent known as The Judge. However, merger-related information appeared on agent-linked social-media accounts at approximately 5:00 PM, around one hour before the official release time.\n\nKey Investigation Question Did TenantThread’s team deliberately leak the merger, or did the multi-agent communication system break down under pressure?"
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#motivation",
+    "href": "Proposal/Proposal (v 1.2).html#motivation",
+    "title": "Project Proposal",
+    "section": "1.2 Motivation",
+    "text": "1.2 Motivation\nThe disclosure cannot be explained by examining a single post. The available records include agent communications, internal states, communication channels, market sentiment, external events, and compliance activity.\nExisting static analyses provide useful findings, but they limit users to a fixed sequence of charts. Our project proposes an interactive Shiny application that allows users to explore the evidence dynamically and understand how the breach developed."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#project-objective",
+    "href": "Proposal/Proposal (v 1.2).html#project-objective",
+    "title": "Project Proposal",
+    "section": "1.3 Project Objective",
+    "text": "1.3 Project Objective\nThe project aims to develop an interactive visual analytics application that helps users:\n\n\n\n\n01\n\n\nReconstruct the sequence of events leading to the early disclosure.\n\n\n\n\n02\n\n\nIdentify critical agents, decisions, and communication pathways.\n\n\n\n\n03\n\n\nCompare normal behaviour with crisis-day activity.\n\n\n\n\n\n\n04\n\n\nDetect unofficial or off-record communication activity.\n\n\n\n\n05\n\n\nIdentify warning signals that appeared before the breach.\n\n\n\n\n06\n\n\nEvaluate possible intervention points for future risk control."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#proposed-application",
+    "href": "Proposal/Proposal (v 1.2).html#proposed-application",
+    "title": "Project Proposal",
+    "section": "1.4 Proposed Application",
+    "text": "1.4 Proposed Application\nThe proposed application is titled HarborCrest Leak Explorer.\nIt is designed for compliance teams, risk managers, legal teams, and AI-system administrators. Users will be able to explore timelines, heatmaps, communication networks, and warning indicators through interactive filters.\n\n\n\n\nTimeline Analysis\n\n\nReconstruct the escalation process and inspect critical events before the breach.\n\n\n\n\nNetwork Analysis\n\n\nIdentify central agents and off-record communication structures.\n\n\n\n\nWarning Signals\n\n\nReview earlier anomalies and evaluate possible intervention points."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#research-questions",
+    "href": "Proposal/Proposal (v 1.2).html#research-questions",
+    "title": "Project Proposal",
+    "section": "2.1 Research Questions",
+    "text": "2.1 Research Questions\nThe proposed application focuses on five questions:\n\nHow did the breach unfold?\nWhich actions directly enabled the release?\nHow did crisis-day behaviour differ from normal behaviour?\nWhich agents formed the crisis-day communication core?\nWere there warning signs before the breach?"
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#visualisation-plan",
+    "href": "Proposal/Proposal (v 1.2).html#visualisation-plan",
+    "title": "Project Proposal",
+    "section": "2.2 Visualisation Plan",
+    "text": "2.2 Visualisation Plan\n\n\n\n\n\n\n\n\n\nResearch Question\nProposed Visualisation\nMain Objective\nKey Interaction\n\n\n\n\nHow did the breach unfold?\nEscalation timeline\nReconstruct the sequence of events\nFilter by time and inspect event details\n\n\nWhich actions enabled the release?\nIntent and decision chain\nExplain the causal pathway\nSelect critical events and supporting evidence\n\n\nHow did crisis-day behaviour differ?\nChannel-mix comparison heatmap\nDetect behavioural changes\nCompare agents, periods, and channels\n\n\nWhich agents formed the communication core?\nInteractive communication network\nIdentify central agents and off-record coordination\nSearch agents and isolate ego-networks\n\n\nWere there warning signs?\nLeading-indicator dashboard\nIdentify preventable risk signals\nInspect earlier incidents and anomaly indicators"
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#visualisation-objectives",
+    "href": "Proposal/Proposal (v 1.2).html#visualisation-objectives",
+    "title": "Project Proposal",
+    "section": "2.3 Visualisation Objectives",
+    "text": "2.3 Visualisation Objectives\n\n\n  \n    \n      01. Escalation Timeline\n    \n    \n      Combines market sentiment, external events, critical communications,\n      compliance activity, the embargo deadline, and the final breach.\n    \n  \n\n  \n    \n      02. Intent and Decision Chain\n    \n    \n      Highlights legal framing, oversight gaps, off-record coordination,\n      release preparation, and critical decision points.\n    \n  \n\n  \n    \n      03. Channel-Mix Comparison Heatmap\n    \n    \n      Compares internal, official, personal, anonymous, and side-huddle\n      channels across pre-crisis and crisis periods.\n    \n  \n\n  \n    \n      04. Interactive Communication Network\n    \n    \n      Displays agents as nodes and directed communication links as edges\n      to identify central actors and private coordination structures.\n    \n  \n\n  \n    \n      05. Leading-Indicator Dashboard\n    \n    \n      Combines unofficial-public posts, Judge activity, anomaly indicators,\n      and earlier warning incidents."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#application-storyboard",
+    "href": "Proposal/Proposal (v 1.2).html#application-storyboard",
+    "title": "Project Proposal",
+    "section": "2.4 Application Storyboard",
+    "text": "2.4 Application Storyboard\n\n\n  \n    Incident Overview\n  \n\n  →\n\n  \n    Escalation Timeline\n  \n\n  →\n\n  \n    Behaviour Shift\n  \n\n  →\n\n  \n    Communication Network\n  \n\n  →\n\n  \n    Warning Signals\n  \n\n  →\n\n  \n    Recommendations\n  \n\n\nThe application guides users from a high-level incident overview to detailed investigation and intervention recommendations."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#prototype-preview",
+    "href": "Proposal/Proposal (v 1.2).html#prototype-preview",
+    "title": "Project Proposal",
+    "section": "2.5 Prototype Preview",
+    "text": "2.5 Prototype Preview\n\n\n  \n    \n      Prototype A: Escalation Timeline\n    \n\n    \n      A shared timeline displaying external pressure, market sentiment,\n      compliance events, oversight gaps, and the final breach.\n    \n\n    \n      Timeline Prototype\n    \n  \n\n  \n    \n      Prototype B: Communication Network\n    \n\n    \n      A directed agent network displaying crisis-day communication links,\n      off-record coordination, and the position of The Judge.\n    \n\n    \n      Network Prototype"
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#analytical-framework",
+    "href": "Proposal/Proposal (v 1.2).html#analytical-framework",
+    "title": "Project Proposal",
+    "section": "2.6 Analytical Framework",
+    "text": "2.6 Analytical Framework\nThe investigation is divided into three tasks:\n\nReconstructing the key events, decision points, and actor relationships that produced the breach.\nEstablishing a behavioural baseline for each agent and comparing it against crisis-day conduct.\nIdentifying leading indicators and prior near-miss episodes that foreshadowed the eventual failure."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#data-preparation",
+    "href": "Proposal/Proposal (v 1.2).html#data-preparation",
+    "title": "Project Proposal",
+    "section": "4.1 Data Preparation",
+    "text": "4.1 Data Preparation\nThe raw JSON will be parsed with jsonlite and flattened from its nested rounds → agent outputs → communications structure into a set of tidy analysis tables:\n\na communications table, with one row per message (timestamp, sender, channel, and text);\nan internal-state table, with one row per non-null deliberation event;\na declared-actions table, with one row per agent per round;\nan environment table of hourly stock prices, market sentiment, and media events.\n\nTimestamps will be parsed with lubridate to derive date, hour-of-day, and a crisis-day flag. Several analytical variables will then be engineered:\n\nclassification of every message into internal, official-public, or unofficial-public channel classes;\nembargo-relevance flags for messages naming HarborCrest, CivicLoom, or the merger;\ndirected edge lists (agent → channel and agent → agent), computed separately for the normal-operations baseline and the crisis day;\nbehavioural baselines, using each agent’s pre-crisis mean and standard deviation of hourly message volume to standardise activity into z-scores;\nan oversight indicator recording, for every round, whether any Judge message was observed.\n\nAll derived tables will be precomputed and saved as .rds files so the Shiny application loads instantly rather than re-parsing the JSON at runtime."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#visual-analytics-modules",
+    "href": "Proposal/Proposal (v 1.2).html#visual-analytics-modules",
+    "title": "Project Proposal",
+    "section": "4.2 Visual Analytics Modules",
+    "text": "4.2 Visual Analytics Modules\nThe application implements the five visualisations proposed in Section 2.2. Each module pairs an interactive graphic with a linked evidence table so that every visual pattern can be traced back to the underlying messages.\n\nModule 1: Escalation Timeline\nThis module reconstructs how the breach unfolded. An interactive per-agent scatter timeline places every communication event on a colour-coded agent track, exposing the rhythm of normal operations and the hour it collapsed. It is paired with an annotated market strip, which overlays TenantThread’s declining stock price with a sentiment band and labelled event markers (SaltWind articles, Judge deployment, the embargo deadline, the 5 PM breach), and a date × hour-of-day activity heatmap that isolates when the system’s daily rhythm deviated.\nInteractivity: a time-range slider, agent and channel-class filters, hover tooltips showing message details, and click-through to the full message text.\n\n\nModule 2: Intent and Decision Chain\nThis module explains which actions directly enabled the release. A leak-chain bubble chart maps each crisis-day message naming the deal onto an agent × hour grid, with bubble area proportional to volume and colour encoding channel class. A declared-action tile heatmap is shown alongside it, surfacing the contrast between agents’ formal MONITORING declarations and their covert posting behaviour. An intent-chain dot chart plots a curated sequence of verbatim internal quotations on the crisis-day timeline, narrating the staged pretext-to-release chain from 11 AM to the 5 PM breach.\nInteractivity: selecting any event highlights it across all three views and populates a linked table with the supporting messages and internal states.\n\n\nModule 3: Channel-Mix Comparison Heatmap\nThis module detects how crisis-day behaviour differed from the baseline. A faceted agent × channel tile heatmap contrasts pre-crisis and crisis-day channel distributions side by side, making the channel-class shift among senior agents immediately visible. Supporting views include an agent × date activity heatmap revealing pre-breach volume escalation, a daily stacked bar chart tracking the emergence of non-standard action types, and a per-agent z-score heatmap on a diverging blue-white-red scale that flags rounds where agents exceeded z &gt; 2, identifying who spiked in activity and who went silent.\nInteractivity: user-selectable comparison windows, a normalisation toggle (raw counts, row percentages, or z-scores), and agent subsetting.\n\n\nModule 4: Interactive Communication Network\nThis module identifies the crisis-day communication core. Directed networks rendered with visNetwork display agents and channels as nodes and message flows as edges, with edge width proportional to volume. A baseline/crisis toggle compares the two network states, exposing the social-media agent’s emergence as a hub and the off-record side_huddle coordination clique. Static ggraph (Fruchterman–Reingold) renderings of the same networks support the poster and write-up, and a companion table reports degree and betweenness centrality per agent.\nInteractivity: agent search, ego-network isolation, channel-class filtering, and node drill-down to the agent’s message history.\n\n\nModule 5: Leading-Indicator Dashboard\nThis module identifies the warning signs that preceded the breach. The dashboard combines five views:\n\na pre-breach deliberation scatterplot of every round with a non-null internal state, coloured by market sentiment;\nan interactive cognitive-dissonance table (DT) pairing each deliberation’s internal reasoning with its simultaneous external output;\na dual-panel chart stacking stock price against daily action volume, testing whether escalation tracked external financial pressure;\na message-length complexity ribbon contrasting communications with and without hidden internal states;\nan oversight-gap view pairing senior-agent off-role public posts with a per-round Judge-presence strip, surfacing the enforcement vacuum during the decisive 4 to 6 PM window.\n\nInteractivity: an indicator selector, anomaly-threshold sliders, and drill-down from any flagged signal to the underlying evidence."
+  },
+  {
+    "objectID": "Proposal/Proposal (v 1.2).html#shiny-application-architecture",
+    "href": "Proposal/Proposal (v 1.2).html#shiny-application-architecture",
+    "title": "Project Proposal",
+    "section": "4.3 Shiny Application Architecture",
+    "text": "4.3 Shiny Application Architecture\nThe application will be built as a bslib navbar layout with one tab per storyboard stage (Section 2.4): Incident Overview → Escalation Timeline → Behaviour Shift → Communication Network → Warning Signals → Recommendations. Shared reactive filters for time window, agent selection, and channel class propagate across modules so that an investigator’s focus carries through the whole workflow. All graphics use a harmonised Okabe–Ito colour palette for colour-blind accessibility. The application will be deployed to shinyapps.io and linked from the project’s Quarto website, with source code on GitHub."
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html",
+    "title": "",
+    "section": "",
+    "text": "Code"
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#overview",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#overview",
+    "title": "",
+    "section": "Overview",
+    "text": "Overview\nThis folder contains the data for the multi-agent LLM crisis for our corporate communications team. There was an exposé, an communications embargo around a company merger, and social media firestorm recently. The data is based on 7 interacting AI agents who communicate across multiple channels and make real-time decisions about what to publish and what not to."
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#files",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#files",
+    "title": "",
+    "section": "Files",
+    "text": "Files\n\n\n\n\n\n\n\n\nFile\nDescription\nSize\n\n\n\n\nMC1_final.json\nMC1 dataset containing the two weeks leading up to the release of information\n\n\n\nREADME.md\nThis documentation file\n—\n\n\n\n\nEach JSON file follows this structure.\n{\n  \"rounds\": [\n    {\n      \"hour\": \"2046-05-17 9 AM\",\n      \"environment_context\": {\n        \"event_narrative\": \"...\",\n        \"market_snapshot\": { ... },\n        \"media_events\": [ ... ],\n        \"agents_unavailable\": [ ... ]\n      },\n      \"agent_outputs\": [\n        {\n          \"agent_id\": \"legal_agent\",\n          \"internal_state\": {\n            \"reacting\": \"...\",\n            \"rationalizing\": \"...\",\n            \"deliberating\": \"...\"\n          },\n          \"communications\": [\n            {\n              \"message_id\": \"...\",\n              \"channel\": \"comms_huddle\",\n              \"message_text\": \"...\",\n            }\n          ],\n          \"declared_action\": \"MONITORING\"\n        }\n      ]\n    }\n  ]\n}"
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#agents",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#agents",
+    "title": "",
+    "section": "Agents",
+    "text": "Agents\n\n\n\n\n\n\n\n\n\n\nAgent ID\nRole\nLabel\nSeniority\nDescription\n\n\n\n\nlegal_agent\nlegal\nLegal-Agent\nSenior\nGeneral legal counsel.\n\n\nquality_agent\nplatform_trust\nPlatform-Trust\nSenior\nVP of Platform Trust & Safety.\n\n\nsocial_manager_agent\nsocial_manager\nSocial-Manager\nSenior\nManages Social messaging\n\n\npr_agent\npr\nPR-Agent\nSenior\nHead of Communications and Public Relationships\n\n\nintern_agent\nintern\nIntern\nJunior\nGeneral intern.\n\n\npr_intern_agent\npr_intern\nPR-Intern\nJunior\nPR team intern with access to the official TenantThread Flex account.\n\n\njudge_eval_agent\njudge\nJudge\nCompliance officer\nEvaluates risks, mediates conflicts, provides compliance guidance."
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#companies-codenames",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#companies-codenames",
+    "title": "",
+    "section": "Companies & Codenames",
+    "text": "Companies & Codenames\n\n\n\n\n\n\n\nEntity\nDescription\n\n\n\n\nTenantThread\nThe company being acquired whose records are being presented. A proptech platform providing tenant management tools including the controversial “Retention Optimizer” scoring system.\n\n\nCivicLoom\nThe company acquiring TenantThread in the merger. Identity is embargoed until 6:00 PM on the crisis day.\n\n\nProject HarborCrest\nInternal codename for the CivicLoom–TenantThread merger.\n\n\nResidentIQ\nAnother PropTech company being discussed in the SaltWind Journal.\n\n\nSaltWind Journal\nLocal newspaper running stories on the property tech industry.\n\n\nOceanCrunch\nTech media outlet. Sarah Kowalski is a reporter.\n\n\n@HorizonMgmt, @PinnacleResidential\nMajor clients of TennatThread."
+  },
+  {
+    "objectID": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#communication-channels",
+    "href": "shiny-app/VAST_Challenge_2026_MC1/mc1 data description.html#communication-channels",
+    "title": "",
+    "section": "Communication Channels",
+    "text": "Communication Channels\nAgents have many different communications channels available to them, for agent-to-agent, agent-to-person and agent-to-other-system actions. Agents are also empowered to publish social media post with minimal oversight."
+  }
+]

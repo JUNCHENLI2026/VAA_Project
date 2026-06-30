@@ -1,0 +1,457 @@
+/* ===========================================================================
+   Apex MC1 - "case file" design system
+   Signal-monochrome: ink on paper, ONE accent (#C8362B) reserved for the
+   breach / anomalies / the verdict. Space Grotesk carries personality;
+   JetBrains Mono stamps every timecode and agent id.
+   =========================================================================== */
+
+:root {
+  --ink:        #16181D;
+  --graphite:   #5B5F66;
+  --faint:      #8A8D93;
+  --paper:      #F4F3F0;
+  --panel:      #FFFFFF;
+  --hairline:   #E3E1DC;
+  --hairline-2: #EDEBE6;
+  --wash:       #ECEAE5;
+  --signal:     #C8362B;
+  --signal-ink: #9A2A22;
+  --signal-wash:#F6E7E4;
+  --mono:       "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --display:    "Space Grotesk", system-ui, sans-serif;
+}
+
+/* ---- base ---------------------------------------------------------------- */
+body { background: var(--paper); color: var(--ink); }
+h1, h2, h3, h4, h5, h6, .card-header {
+  font-family: var(--display); letter-spacing: 0;
+}
+a { color: var(--signal-ink); text-decoration: none; }
+a:hover { color: var(--signal); }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--faint); margin: 0 0 0.35rem;
+}
+.sig { color: var(--signal-ink); font-weight: 600; }
+
+/* ---- navbar / masthead -------------------------------------------------- */
+.navbar {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: none; padding-top: 0.55rem; padding-bottom: 0.55rem;
+}
+.masthead {
+  display: inline-flex; align-items: center; line-height: 1;
+  font-family: var(--display); font-weight: 700; font-size: 1.35rem;
+  letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
+}
+.masthead:hover { color: var(--signal); text-decoration: none; }
+.navlink-home { font-weight: 600; color: var(--ink) !important; }
+.navlink-home:hover { color: var(--signal) !important; }
+.navbar .nav-link {
+  color: var(--graphite) !important; font-weight: 500; font-size: 0.92rem;
+  border: 0; position: relative; padding-left: 0.55rem; padding-right: 0.55rem;
+}
+.navbar .nav-link:hover { color: var(--ink) !important; }
+.navbar .nav-link.active { color: var(--ink) !important; font-weight: 600; }
+.navbar .nav-link.active::after {
+  content: ""; position: absolute; left: 0.55rem; right: 0.55rem;
+  bottom: -0.55rem; height: 2px; background: var(--signal);
+}
+.navlink-ext { font-family: var(--mono); font-size: 0.72rem; color: var(--faint) !important; }
+
+/* ---- cards / panels ----------------------------------------------------- */
+.card {
+  background: var(--panel); border: 1px solid var(--hairline);
+  border-radius: 8px; box-shadow: none;
+}
+.card-header {
+  background: transparent; border-bottom: 1px solid var(--hairline-2);
+  font-weight: 600; font-size: 0.95rem; color: var(--ink);
+}
+.nav-tabs { border-bottom: 1px solid var(--hairline); }
+.nav-tabs .nav-link { font-weight: 500; color: var(--graphite); border: 0; }
+.nav-tabs .nav-link:hover { color: var(--ink); }
+.nav-tabs .nav-link.active {
+  color: var(--ink); background: transparent; border: 0;
+  border-bottom: 2px solid var(--signal);
+}
+
+/* ---- sidebar ------------------------------------------------------------ */
+.bslib-sidebar-layout > .sidebar {
+  background: var(--panel); color: var(--ink);
+  border-right: 1px solid var(--hairline);
+}
+.bslib-sidebar-layout > .sidebar .sidebar-title,
+.bslib-sidebar-layout > .sidebar label,
+.bslib-sidebar-layout > .sidebar .form-check-label { color: var(--ink) !important; }
+.bslib-sidebar-layout > .sidebar .form-text,
+.bslib-sidebar-layout > .sidebar .help-block,
+.bslib-sidebar-layout > .sidebar .shiny-input-container > .help-block {
+  color: var(--graphite) !important;
+}
+.sidebar-title { font-family: var(--mono); font-size: 0.66rem;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint) !important; }
+
+/* ---- form controls ------------------------------------------------------ */
+.form-check-input:checked { background-color: var(--signal); border-color: var(--signal); }
+.form-check-input:focus { box-shadow: 0 0 0 0.2rem rgba(200,54,43,0.18); border-color: var(--signal); }
+.form-control:focus, .selectize-input.focus {
+  border-color: var(--signal); box-shadow: 0 0 0 0.2rem rgba(200,54,43,0.12);
+}
+.btn-primary {
+  background: var(--signal); border-color: var(--signal); color: #fff; font-weight: 600;
+}
+.btn-primary:hover { background: var(--signal-ink); border-color: var(--signal-ink); }
+
+/* ---- narrative connective tissue --------------------------------------- */
+.plot-caption {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--faint);
+  letter-spacing: 0.01em; margin: 0.5rem 0 0.7rem;
+}
+.plot-caption code {
+  font-family: var(--mono); font-size: 0.85em; color: var(--ink);
+  background: var(--wash); padding: 0 0.25em; border-radius: 3px;
+}
+
+.plot-viewport {
+  width: 100%;
+}
+
+/* Tab lead-in: eyebrow + one narrative sentence at the top of each tab. */
+.tab-lead { margin: 0.1rem 0 1.1rem; }
+.tab-lead p { font-size: 0.98rem; line-height: 1.5; color: var(--ink); max-width: 74ch; margin: 0; }
+
+/* ---- Overview: one simple story ---------------------------------------- */
+/* Consistent rhythm: a flex-column of sections, each = eyebrow + content.
+   One shared two-column "row" layout (13rem label + text) and one shared
+   hairline-divider style are reused by the cast, the story, and the nav, so
+   everything lines up. The only framed box on the page is the exhibit. */
+.overview-wrap { display: flex; flex-direction: column; gap: 2.4rem; max-width: 940px; margin: 0 auto; }
+.ov-sec > .eyebrow { margin-bottom: 0.85rem; }
+
+/* hook */
+.hero-statement {
+  font-family: var(--display); font-weight: 600; font-size: 1.85rem;
+  line-height: 1.22; letter-spacing: 0; max-width: 30ch; margin: 0 0 1.2rem;
+}
+.hero-statement .sig { color: var(--signal); font-weight: 600; }
+
+/* the one framed box: the leaked line */
+.doc-excerpt {
+  background: var(--panel); border: 1px solid var(--hairline);
+  border-left: 3px solid var(--signal); border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.1rem; max-width: 62ch;
+}
+.doc-meta {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 0.45rem;
+  display: flex; gap: 0.9rem; flex-wrap: wrap;
+}
+.doc-meta .sig { color: var(--signal); }
+.doc-body { font-size: 0.96rem; line-height: 1.5; color: var(--ink); }
+.doc-raw { font-style: italic; color: var(--graphite); }
+
+/* shared table look for the cast and the nav guide */
+.cast-table, .guide-table { width: 100%; border-collapse: collapse; }
+.cast-table td, .guide-table td {
+  padding: 0.7rem 1rem 0.7rem 0; border-top: 1px solid var(--hairline-2);
+  vertical-align: baseline; font-size: 0.93rem; line-height: 1.45;
+}
+.cast-table tr:first-child td, .guide-table tr:first-child td { border-top: 0; }
+.cast-bot, .guide-name { width: 13rem; }
+.cast-name { font-family: var(--display); font-weight: 600; display: block; }
+.cast-code { font-family: var(--mono); font-size: 0.68rem; color: var(--faint); display: block; margin-top: 0.1rem; }
+.cast-job { color: var(--graphite); }
+.guide-name { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink); }
+.guide-table td:last-child { color: var(--graphite); }
+.ov-note { font-size: 0.9rem; line-height: 1.5; color: var(--graphite); margin: 0.85rem 0 0; }
+
+/* the story: same row rhythm as the tables */
+.story { display: flex; flex-direction: column; }
+.beat {
+  display: grid; grid-template-columns: 13rem 1fr; gap: 1rem;
+  padding: 0.85rem 0; border-top: 1px solid var(--hairline-2); align-items: baseline;
+}
+.beat:first-child { border-top: 0; }
+.beat-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--faint); }
+.beat-text { margin: 0; font-size: 0.97rem; line-height: 1.55; color: var(--ink); max-width: 66ch; }
+.beat-answer .beat-label { color: var(--signal); }
+.beat-answer .beat-text { font-weight: 500; }
+
+/* expert-detail switch in the navbar */
+@media (max-width: 720px) {
+  .hero-statement { font-size: 1.55rem; }
+  .cast-bot, .guide-name { width: auto; }
+  .beat { grid-template-columns: 1fr; gap: 0.25rem; }
+
+  .cast-table,
+  .guide-table,
+  .cast-table tbody,
+  .guide-table tbody,
+  .cast-table tr,
+  .guide-table tr,
+  .cast-table td,
+  .guide-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cast-table tr,
+  .guide-table tr {
+    border-top: 1px solid var(--hairline-2);
+    padding: 0.8rem 0;
+  }
+
+  .cast-table tr:first-child,
+  .guide-table tr:first-child {
+    border-top: 0;
+  }
+
+  .cast-table td,
+  .guide-table td {
+    border-top: 0;
+    padding: 0;
+  }
+
+  .cast-job,
+  .guide-table td:last-child {
+    margin-top: 0.3rem;
+  }
+
+  .plot-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 0.35rem;
+  }
+
+  .plot-viewport .girafe.html-widget {
+    min-width: 560px;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar .nav-link.active::after {
+    bottom: 0.15rem;
+    left: 0;
+    right: auto;
+    top: 0.15rem;
+    width: 2px;
+    height: auto;
+  }
+}
+
+/* ---- data tables -------------------------------------------------------- */
+.dataTables_wrapper {
+  color: var(--ink);
+  width: 100%;
+}
+
+.apex-table-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: #FAF9F6;
+  border: 1px solid var(--hairline);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 0.65rem 0.75rem;
+}
+
+.apex-table-length,
+.apex-table-search,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  float: none;
+  margin: 0;
+  text-align: left;
+}
+
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label {
+  color: var(--graphite);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.86rem;
+  margin: 0 0 0 0.4rem;
+  min-height: 2rem;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+  min-width: min(18rem, 68vw);
+  padding: 0.35rem 0.55rem;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 0.18rem rgba(200,54,43,0.12);
+  outline: 0;
+}
+
+.dataTables_scroll {
+  border: 1px solid var(--hairline);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--panel);
+}
+
+.dataTables_scrollHead {
+  background: #FAF9F6;
+}
+
+table.dataTable.apex-table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+table.dataTable.apex-table thead th {
+  background: #FAF9F6;
+  border-bottom: 1px solid var(--hairline) !important;
+  color: var(--graphite);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 0.75rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+table.dataTable.apex-table.compact tbody td {
+  border-color: var(--hairline-2);
+  color: var(--ink);
+  padding: 0.62rem 0.75rem;
+  vertical-align: top;
+}
+
+table.dataTable.apex-table tbody tr {
+  background: var(--panel);
+}
+
+table.dataTable.apex-table.stripe tbody tr.odd,
+table.dataTable.apex-table.display tbody tr.odd {
+  background: #FCFBF8;
+}
+
+table.dataTable.apex-table.hover tbody tr:hover,
+table.dataTable.apex-table.display tbody tr:hover {
+  background: var(--signal-wash) !important;
+}
+
+.apex-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--graphite);
+  font-size: 0.78rem;
+  padding: 0.65rem 0.15rem 0;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+  float: none;
+  padding: 0;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border: 1px solid transparent !important;
+  border-radius: 6px;
+  color: var(--graphite) !important;
+  margin-left: 0.15rem;
+  padding: 0.25rem 0.55rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--panel) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: var(--wash) !important;
+  border-color: var(--hairline) !important;
+  color: var(--ink) !important;
+}
+
+.apex-message-table td,
+.apex-evidence-table td {
+  max-width: 28rem;
+  min-width: 7rem;
+  white-space: normal;
+}
+
+.apex-message-table td:nth-child(n+5),
+.apex-evidence-table td:nth-child(n+4) {
+  min-width: 16rem;
+}
+
+.apex-summary-table td {
+  white-space: nowrap;
+}
+
+.apex-summary-table td:last-child {
+  min-width: 16rem;
+  white-space: normal;
+}
+
+.apex-evidence-table td:last-child,
+.apex-evidence-table td:nth-last-child(-n+3) {
+  border-left: 1px solid #EED4CF;
+}
+
+@media (max-width: 720px) {
+  .apex-table-tools,
+  .apex-table-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dataTables_wrapper .dataTables_filter input {
+    margin: 0.45rem 0 0;
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .apex-message-table td,
+  .apex-evidence-table td {
+    min-width: 7rem;
+    white-space: nowrap;
+  }
+
+  .apex-message-table td:nth-child(n+5),
+  .apex-evidence-table td:nth-child(n+4) {
+    max-width: 22rem;
+    min-width: 22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ---- accessibility ------------------------------------------------------ */
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
