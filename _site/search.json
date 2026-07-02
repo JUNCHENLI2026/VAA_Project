@@ -122,8 +122,8 @@
     "objectID": "poster.html#poster-outline",
     "href": "poster.html#poster-outline",
     "title": "Poster",
-    "section": "Poster outline",
-    "text": "Poster outline\nA one-page summary should use four evidence blocks:\n\nSetup: 7 agents, 6 channels, the Judge, and the 18:00 embargo.\nBreach: 17:00 confirmation through personal_post and anonymous_post.\nEvidence: timeline sequence, channel shift, Legal to Social-Mgr network edge, and warning indicators.\nLesson: the failure was channel-scoped oversight, not a lack of available warning signs."
+    "section": "Poster Outline",
+    "text": "Poster Outline\nThe poster follows the investigation logic of the project:\n\nMotivation: TenantThread’s merger information leaked before the 18:00 embargo, raising the question of whether the incident was caused by an individual mistake or a broader channel-control failure.\nApproach: The project uses a Quarto website and an R Shiny application to combine timeline analysis, channel comparison, communication-network analysis, and leading-indicator detection.\nGuiding Questions: The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.\nInteractive Modules: The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.\nFindings: The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.\nConclusion: The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release."
   },
   {
     "objectID": "methodology/data_preparation.html",

@@ -206,7 +206,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#static-evidence-figure" id="toc-static-evidence-figure" class="nav-link active" data-scroll-target="#static-evidence-figure">Static evidence figure</a></li>
-  <li><a href="#poster-outline" id="toc-poster-outline" class="nav-link" data-scroll-target="#poster-outline">Poster outline</a></li>
+  <li><a href="#poster-outline" id="toc-poster-outline" class="nav-link" data-scroll-target="#poster-outline">Poster Outline</a></li>
   </ul>
 </nav>
     </div>
@@ -237,20 +237,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="static-evidence-figure">Static evidence figure</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="assets/poster_breach_timeline.png" class="img-fluid figure-img" alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."></p>
+<p><img src="assets/Apex_Embargo_Breach_Poster.jpg" class="img-fluid figure-img" alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."></p>
 <figcaption>Poster-ready breach sequence</figcaption>
 </figure>
 </div>
 <p>This static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information.</p>
 </section>
 <section id="poster-outline" class="level2">
-<h2 class="anchored" data-anchor-id="poster-outline">Poster outline</h2>
-<p>A one-page summary should use four evidence blocks:</p>
+<h2 class="anchored" data-anchor-id="poster-outline">Poster Outline</h2>
+<p>The poster follows the investigation logic of the project:</p>
 <ol type="1">
-<li><strong>Setup</strong>: 7 agents, 6 channels, the Judge, and the <code>18:00</code> embargo.</li>
-<li><strong>Breach</strong>: <code>17:00</code> confirmation through <code>personal_post</code> and <code>anonymous_post</code>.</li>
-<li><strong>Evidence</strong>: timeline sequence, channel shift, Legal to Social-Mgr network edge, and warning indicators.</li>
-<li><strong>Lesson</strong>: the failure was channel-scoped oversight, not a lack of available warning signs.</li>
+<li><p><strong>Motivation:</strong> TenantThread’s merger information leaked before the 18:00 embargo, raising the question of whether the incident was caused by an individual mistake or a broader channel-control failure.</p></li>
+<li><p><strong>Approach:</strong> The project uses a Quarto website and an R Shiny application to combine timeline analysis, channel comparison, communication-network analysis, and leading-indicator detection.</p></li>
+<li><p><strong>Guiding Questions:</strong> The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.</p></li>
+<li><p><strong>Interactive Modules:</strong> The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.</p></li>
+<li><p><strong>Findings:</strong> The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.</p></li>
+<li><p><strong>Conclusion:</strong> The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release.</p></li>
 </ol>
 
 
@@ -717,18 +719,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Static evidence figure</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="al">![Poster-ready breach sequence](assets/poster_breach_timeline.png)</span>{fig-alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="al">![Poster-ready breach sequence](assets/Apex_Embargo_Breach_Poster.jpg)</span>{fig-alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>This static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information.</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Poster outline</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Poster Outline</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>A one-page summary should use four evidence blocks:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>The poster follows the investigation logic of the project:</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Setup**: 7 agents, 6 channels, the Judge, and the <span class="in">`18:00`</span> embargo.</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Breach**: <span class="in">`17:00`</span> confirmation through <span class="in">`personal_post`</span> and <span class="in">`anonymous_post`</span>.</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Evidence**: timeline sequence, channel shift, Legal to Social-Mgr network edge, and warning indicators.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Lesson**: the failure was channel-scoped oversight, not a lack of available warning signs.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Motivation:** TenantThread's merger information leaked before the 18:00 embargo, raising the question of whether the incident was caused by an individual mistake or a broader channel-control failure.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Approach:** The project uses a Quarto website and an R Shiny application to combine timeline analysis, channel comparison, communication-network analysis, and leading-indicator detection.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Guiding Questions:** The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Interactive Modules:** The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Findings:** The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Conclusion:** The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
