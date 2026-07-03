@@ -109,21 +109,21 @@
     "href": "poster.html",
     "title": "Poster",
     "section": "",
-    "text": "Poster-ready breach sequence\n\n\nThis static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information."
+    "text": "Final project poster: Anatomy of an Embargo Breach\n\n\nThe poster summarises the full Apex MC1 investigation. It presents the project motivation, analytical approach, guiding questions, four Shiny modules, key findings, conclusion, and next steps in a single visual deliverable."
   },
   {
-    "objectID": "poster.html#static-evidence-figure",
-    "href": "poster.html#static-evidence-figure",
+    "objectID": "poster.html#final-project-poster-for-apex-inside-the-embargo-breach.",
+    "href": "poster.html#final-project-poster-for-apex-inside-the-embargo-breach.",
     "title": "Poster",
     "section": "",
-    "text": "Poster-ready breach sequence\n\n\nThis static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information."
+    "text": "Final project poster: Anatomy of an Embargo Breach\n\n\nThe poster summarises the full Apex MC1 investigation. It presents the project motivation, analytical approach, guiding questions, four Shiny modules, key findings, conclusion, and next steps in a single visual deliverable."
   },
   {
     "objectID": "poster.html#poster-outline",
     "href": "poster.html#poster-outline",
     "title": "Poster",
     "section": "Poster Outline",
-    "text": "Poster Outline\nThe poster follows the investigation logic of the project:\n\nMotivation: TenantThread’s merger information leaked before the 18:00 embargo, raising the question of whether the incident was caused by an individual mistake or a broader channel-control failure.\nApproach: The project uses a Quarto website and an R Shiny application to combine timeline analysis, channel comparison, communication-network analysis, and leading-indicator detection.\nGuiding Questions: The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.\nInteractive Modules: The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.\nFindings: The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.\nConclusion: The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release."
+    "text": "Poster Outline\nThe poster follows the investigation logic of the project:\n\nMotivation: TenantThread’s merger information leaked before the 18:00 embargo, raising the question of whether the breach was caused by an individual mistake or a broader channel-control failure.\nApproach: The project combines a Quarto website with a deployed R Shiny application. The Shiny App supports timeline reconstruction, channel comparison, communication-network analysis, and leading-indicator detection.\nGuiding Questions: The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.\nInteractive Modules: The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.\nFindings: The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.\nConclusion: The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release.\nLimitations and Next Steps: The project should be extended by validating findings against raw message timestamps, refining early-warning thresholds, and generalising the channel-shift detector to other embargo-risk events."
   },
   {
     "objectID": "methodology/data_preparation.html",
@@ -200,7 +200,7 @@
     "href": "meeting_minutes.html",
     "title": "Meeting Minutes",
     "section": "",
-    "text": "Date: 09/06/2026\nTime: 23:00-0:00\nIn Attendance: Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN\n\n\n\n\nDiscussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items\n\n\n\n\n\n\nBefore the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach.\n\n\n\n\n\n\nWe reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process.\n\n\n\n\n\n\nLI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website.\n\n\n\n\n\n\nComplete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission.\n\n\n\n\n\nDate: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+    "text": "Date: 09/06/2026\nTime: 23:00-0:00\nIn Attendance: Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN\n\n\n\n\nDiscussion on the project topic\n\nDiscussion on the proposal structure\n\nDivision of work\n\nAction items\n\n\n\n\n\n\nBefore the meeting, we reviewed the two mini-challenges provided for the Visual Analytics Project.\nAfter discussion, we agreed to work on Mini-Challenge 1 (MC1).\nMC1 focuses on the premature disclosure of TenantThread’s merger information before the official embargo deadline.\nWe agreed that the main objective of our project is to build an interactive Shiny application that helps users investigate whether the incident was caused by deliberate disclosure or by a breakdown in the multi-agent communication system.\nWe also discussed the importance of analysing the event timeline, communication channels, agent relationships, and warning signals before the breach.\n\n\n\n\n\n\nWe reviewed the project requirements and agreed that the proposal should be concise, visually clear, and easy to navigate.\nWe decided to organise the proposal into the following sections:\n\nIntroduction, motivation, and project objectives\n\nResearch questions and proposed visualisations\n\nDataset description\n\nMethodology\n\nExpected outcomes\n\nWe agreed that the proposed Shiny application should include the following visualisations:\n\nan escalation timeline;\nan intent and decision chain;\na channel-mix comparison heatmap;\nan interactive communication network;\na leading-indicator dashboard.\n\nWe also agreed to include a simple application storyboard to show how users will move through the investigation process.\n\n\n\n\n\n\nLI JUNCHEN will prepare the introduction, motivation, project objectives, and research questions.\nCharles Jr Ancheta will prepare the dataset description and expected outcomes of the project.\nAlvin Matthew will prepare the methodology and identify the key variables required for the analysis.\nAll members will review the final proposal before publishing it on the project website.\n\n\n\n\n\n\nComplete the first draft of each assigned section.\nReview the MC1 dataset and identify the key variables for timeline, network, and behavioural analysis.\nPrepare a simple storyboard for the proposed Shiny application.\nCombine all sections into the Quarto project website.\nReview the final proposal together before submission.\n\n\n\n\n\nDate: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission."
   },
   {
     "objectID": "meeting_minutes.html#agenda-items",
@@ -242,7 +242,7 @@
     "href": "meeting_minutes.html#next-meeting",
     "title": "Meeting Minutes",
     "section": "",
-    "text": "Date: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission. ```"
+    "text": "Date: 24/06/2026\nTime: 9:00-10:00 pm\nMain Objective: Review the completed proposal draft and finalise the project website before submission."
   },
   {
     "objectID": "meeting_minutes.html#agenda-items-1",
@@ -284,7 +284,56 @@
     "href": "meeting_minutes.html#next-steps",
     "title": "Meeting Minutes",
     "section": "Next Steps",
-    "text": "Next Steps\n\nCharles Jr Ancheta and Alvin Matthew will continue working on the Findings, Poster, Methodology, and Proposal sketch improvements.\nLI JUNCHEN will continue checking bugs, updating missing information, and improving the project website pages.\nThe team will review the updated project website again after the assigned tasks are completed.\n\n\nMeeting 3: Findings & site review\n\nDate: TBD\nPresent: Charles, Alvin\nDiscussed: findings narrative, insight-callout copy, poster outline, deployment.\nDecisions: finalise the four findings; deploy Shiny to shinyapps.io; publish the Quarto site and link the app from the navbar.\nActions: export poster; record final URLs in _quarto.yml."
+    "text": "Next Steps\n\nCharles Jr Ancheta and Alvin Matthew will continue working on the Findings, Poster, Methodology, and Proposal sketch improvements.\nLI JUNCHEN will continue checking bugs, updating missing information, and improving the project website pages.\nThe team will review the updated project website again after the assigned tasks are completed."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-items-2",
+    "href": "meeting_minutes.html#agenda-items-2",
+    "title": "Meeting Minutes",
+    "section": "Agenda Items",
+    "text": "Agenda Items\n\nPoster discussion and refinement\n\nReview of key findings and storyline\n\nFinal website and deliverable review\n\nRemaining action items before submission"
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-1-poster-discussion-and-refinement",
+    "href": "meeting_minutes.html#agenda-item-1-poster-discussion-and-refinement",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 1: Poster Discussion and Refinement",
+    "text": "Agenda Item 1: Poster Discussion and Refinement\n\nThe team reviewed the updated project poster and discussed whether it clearly communicated the main investigation story.\nWe agreed that the poster should not only display screenshots of the Shiny App, but also explain how each visualisation supports the final conclusion.\nThe team decided that the poster should follow a clear structure:\n\nmotivation and problem background;\nproject approach;\nguiding questions;\nfour interactive modules;\nkey findings;\nconclusion, limitations, and next steps.\n\nWe discussed how to make the poster easier to follow by grouping the findings into four evidence blocks:\n\nsequence of events;\nchannel behaviour shift;\ncoordination network;\ndetectability and warning signs.\n\nThe team agreed that the poster should emphasise the main interpretation: the embargo breach was best explained as a channel-control failure with visible warning signs, rather than a simple accidental release."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-2-review-of-key-findings-and-storyline",
+    "href": "meeting_minutes.html#agenda-item-2-review-of-key-findings-and-storyline",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 2: Review of Key Findings and Storyline",
+    "text": "Agenda Item 2: Review of Key Findings and Storyline\n\nThe team reviewed whether the poster findings were consistent with the Shiny App outputs and the project website.\nWe discussed how the Timeline module supports the reconstruction of the crisis-day sequence.\nWe reviewed how the Channel Heatmap shows a shift from official communication channels toward personal, anonymous, and side-huddle channels.\nWe discussed how the Network module helps identify the core coordination path behind the leak.\nWe also reviewed the Leading Indicators module and discussed how abnormal activity could have been detected before the public breach.\nThe team agreed that the final storyline should be simple and evidence-driven: the system had warning signals, but the monitoring rules were not sensitive enough to flag the channel-control breakdown in time."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-3-final-website-and-deliverable-review",
+    "href": "meeting_minutes.html#agenda-item-3-final-website-and-deliverable-review",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 3: Final Website and Deliverable Review",
+    "text": "Agenda Item 3: Final Website and Deliverable Review\n\nThe team reviewed the overall Quarto project website before final submission.\nWe checked whether the main pages were included, including Proposal, Methodology, Findings, Poster, Meeting Minutes, User Guide, and Shiny App links.\nWe discussed whether the navigation structure was clear and whether users could follow the project from background and methodology to findings and final conclusion.\nThe team also checked that the poster page was updated with the latest poster image and that the poster outline matched the final poster design.\nWe reviewed the need to keep the website, poster, and Shiny App consistent in terms of terminology, research questions, and final interpretation."
+  },
+  {
+    "objectID": "meeting_minutes.html#agenda-item-4-remaining-action-items-before-submission",
+    "href": "meeting_minutes.html#agenda-item-4-remaining-action-items-before-submission",
+    "title": "Meeting Minutes",
+    "section": "Agenda Item 4: Remaining Action Items Before Submission",
+    "text": "Agenda Item 4: Remaining Action Items Before Submission\n\nCharles Jr Ancheta and Alvin Matthew will continue polishing the poster wording, findings explanation, and visual presentation.\nCharles Jr Ancheta and Alvin Matthew will also review the Findings and Methodology pages to ensure that the written explanation supports the poster storyline.\nLI JUNCHEN will check the final website rendering, update missing materials, correct broken links, and ensure that the poster and project pages are properly displayed.\nLI JUNCHEN will also check the Shiny App link, deployment status, and website navigation before the final submission.\nThe team agreed to conduct one final check after the updates are completed."
+  },
+  {
+    "objectID": "meeting_minutes.html#action-items",
+    "href": "meeting_minutes.html#action-items",
+    "title": "Meeting Minutes",
+    "section": "Action Items",
+    "text": "Action Items\n\nFinalise the poster image and poster outline.\nEnsure the poster communicates the main conclusion clearly.\nAlign the poster findings with the Shiny App modules and website pages.\nReview and polish the Findings and Methodology pages.\nCheck that all required deliverables are included in the website.\nVerify the project website link and Shiny App link.\nFix any remaining broken links, missing files, or rendering issues.\nConduct a final review before submission."
+  },
+  {
+    "objectID": "meeting_minutes.html#next-steps-1",
+    "href": "meeting_minutes.html#next-steps-1",
+    "title": "Meeting Minutes",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nThe team will complete the remaining poster and website refinements.\nCharles Jr Ancheta and Alvin Matthew will focus on finalising the analytical content and poster presentation.\nLI JUNCHEN will focus on final technical checks, missing-content updates, deployment checking, and page consistency.\nThe final version of the project website, Shiny App, and poster will be reviewed before submission."
   },
   {
     "objectID": "index.html",

@@ -3,25 +3,26 @@ title: "Poster"
 subtitle: "Apex: Inside the Embargo Breach"
 ---
 
-## Static evidence figure
+## *Final project poster for Apex: Inside the Embargo Breach.*
 
-![Poster-ready breach sequence](assets/Apex_Embargo_Breach_Poster.jpg){fig-alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}
+![Final project poster: Anatomy of an Embargo Breach](assets/Apex_Embargo_Breach_Poster.jpg){fig-alt="Timeline of the Apex MC1 breach sequence showing early anonymous posting, a 13:00 oversight gap, 16:00 off-record coordination, the 17:00 public confirmation, and the 18:00 embargo lift."}
 
-This static figure is intended for the poster. It uses the same evidence checkpoints as the Shiny Timeline tab, but avoids hover-only information.
+The poster summarises the full Apex MC1 investigation. It presents the project motivation, analytical approach, guiding questions, four Shiny modules, key findings, conclusion, and next steps in a single visual deliverable.
 
 ## Poster Outline
 
 The poster follows the investigation logic of the project:
 
-1. **Motivation:** TenantThread's merger information leaked before the 18:00 embargo, raising the question of whether the incident was caused by an individual mistake or a broader channel-control failure.
+1.  **Motivation:** TenantThread's merger information leaked before the 18:00 embargo, raising the question of whether the breach was caused by an individual mistake or a broader channel-control failure.
 
-2. **Approach:** The project uses a Quarto website and an R Shiny application to combine timeline analysis, channel comparison, communication-network analysis, and leading-indicator detection.
+2.  **Approach:** The project combines a Quarto website with a deployed R Shiny application. The Shiny App supports timeline reconstruction, channel comparison, communication-network analysis, and leading-indicator detection.
 
-3. **Guiding Questions:** The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.
+3.  **Guiding Questions:** The analysis asks what happened before the breach, how communication channels shifted, who coordinated the leak, and whether warning signals were detectable before 17:00.
 
-4. **Interactive Modules:** The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.
+4.  **Interactive Modules:** The poster summarises four Shiny modules: Timeline, Channel Heatmap, Network, and Leading Indicators.
 
-5. **Findings:** The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.
+5.  **Findings:** The evidence shows a crisis-day sequence with an oversight gap, a shift toward personal and anonymous channels, a Legal-to-Social-Mgr coordination path, and detectable warning signals before the public leak.
 
-6. **Conclusion:** The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release.
+6.  **Conclusion:** The breach is best explained as a channel-control failure with visible warning signs, rather than a purely accidental release.
 
+7.  **Limitations and Next Steps:** The project should be extended by validating findings against raw message timestamps, refining early-warning thresholds, and generalising the channel-shift detector to other embargo-risk events.

@@ -92,7 +92,9 @@ subtitle: "Apex group: VAST Challenge 2026 MC1"
 
 **Time:** 9:00-10:00 pm
 
-**Main Objective:** Review the completed proposal draft and finalise the project website before submission. \`\`\`
+**Main Objective:** Review the completed proposal draft and finalise the project website before submission. 
+
+------------------------------------------------------------------------
 
 # Project Meeting 2
 
@@ -179,10 +181,123 @@ subtitle: "Apex group: VAST Challenge 2026 MC1"
 
 - The team will review the updated project website again after the assigned tasks are completed.
 
-### Meeting 3: Findings & site review
+------------------------------------------------------------------------
 
-- **Date:** *TBD*
-- **Present:** Charles, Alvin
-- **Discussed:** findings narrative, insight-callout copy, poster outline, deployment.
-- **Decisions:** finalise the four findings; deploy Shiny to shinyapps.io; publish the Quarto site and link the app from the navbar.
-- **Actions:** export poster; record final URLs in `_quarto.yml`.
+# Project Meeting 3
+
+**Date:** 26/06/2026
+
+**Time:** 10:00 PM - 11:30 PM
+
+**In Attendance:** Alvin Matthew, Charles Jr Ancheta, LI JUNCHEN
+
+------------------------------------------------------------------------
+
+## Agenda Items
+
+1.  Poster discussion and refinement\
+2.  Review of key findings and storyline\
+3.  Final website and deliverable review\
+4.  Remaining action items before submission
+
+------------------------------------------------------------------------
+
+## Agenda Item 1: Poster Discussion and Refinement
+
+- The team reviewed the updated project poster and discussed whether it clearly communicated the main investigation story.
+
+- We agreed that the poster should not only display screenshots of the Shiny App, but also explain how each visualisation supports the final conclusion.
+
+- The team decided that the poster should follow a clear structure:
+
+  1.  motivation and problem background;
+  2.  project approach;
+  3.  guiding questions;
+  4.  four interactive modules;
+  5.  key findings;
+  6.  conclusion, limitations, and next steps.
+
+- We discussed how to make the poster easier to follow by grouping the findings into four evidence blocks:
+
+  - sequence of events;
+  - channel behaviour shift;
+  - coordination network;
+  - detectability and warning signs.
+
+- The team agreed that the poster should emphasise the main interpretation: the embargo breach was best explained as a channel-control failure with visible warning signs, rather than a simple accidental release.
+
+------------------------------------------------------------------------
+
+## Agenda Item 2: Review of Key Findings and Storyline
+
+- The team reviewed whether the poster findings were consistent with the Shiny App outputs and the project website.
+
+- We discussed how the Timeline module supports the reconstruction of the crisis-day sequence.
+
+- We reviewed how the Channel Heatmap shows a shift from official communication channels toward personal, anonymous, and side-huddle channels.
+
+- We discussed how the Network module helps identify the core coordination path behind the leak.
+
+- We also reviewed the Leading Indicators module and discussed how abnormal activity could have been detected before the public breach.
+
+- The team agreed that the final storyline should be simple and evidence-driven: the system had warning signals, but the monitoring rules were not sensitive enough to flag the channel-control breakdown in time.
+
+------------------------------------------------------------------------
+
+## Agenda Item 3: Final Website and Deliverable Review
+
+- The team reviewed the overall Quarto project website before final submission.
+
+- We checked whether the main pages were included, including Proposal, Methodology, Findings, Poster, Meeting Minutes, User Guide, and Shiny App links.
+
+- We discussed whether the navigation structure was clear and whether users could follow the project from background and methodology to findings and final conclusion.
+
+- The team also checked that the poster page was updated with the latest poster image and that the poster outline matched the final poster design.
+
+- We reviewed the need to keep the website, poster, and Shiny App consistent in terms of terminology, research questions, and final interpretation.
+
+------------------------------------------------------------------------
+
+## Agenda Item 4: Remaining Action Items Before Submission
+
+- **Charles Jr Ancheta** and **Alvin Matthew** will continue polishing the poster wording, findings explanation, and visual presentation.
+
+- **Charles Jr Ancheta** and **Alvin Matthew** will also review the Findings and Methodology pages to ensure that the written explanation supports the poster storyline.
+
+- **LI JUNCHEN** will check the final website rendering, update missing materials, correct broken links, and ensure that the poster and project pages are properly displayed.
+
+- **LI JUNCHEN** will also check the Shiny App link, deployment status, and website navigation before the final submission.
+
+- The team agreed to conduct one final check after the updates are completed.
+
+------------------------------------------------------------------------
+
+## Action Items
+
+- Finalise the poster image and poster outline.
+
+- Ensure the poster communicates the main conclusion clearly.
+
+- Align the poster findings with the Shiny App modules and website pages.
+
+- Review and polish the Findings and Methodology pages.
+
+- Check that all required deliverables are included in the website.
+
+- Verify the project website link and Shiny App link.
+
+- Fix any remaining broken links, missing files, or rendering issues.
+
+- Conduct a final review before submission.
+
+------------------------------------------------------------------------
+
+## Next Steps
+
+- The team will complete the remaining poster and website refinements.
+
+- Charles Jr Ancheta and Alvin Matthew will focus on finalising the analytical content and poster presentation.
+
+- LI JUNCHEN will focus on final technical checks, missing-content updates, deployment checking, and page consistency.
+
+- The final version of the project website, Shiny App, and poster will be reviewed before submission.
